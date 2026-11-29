@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Zenix Telemetry — base.css
+   Design tokens, reset, accessibility helpers, shared utilities, keyframes.
+   ========================================================================== */
+
+:root{
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --hdr:60px;
+  --bg:#121212;
+  --panel:#181818;
+  --raised:#1f1f1f;
+  --hover:#2a2a2a;
+  --line:#2a2a2a;
+  --ink:#fff;
+  --mute:#b3b3b3;
+  --accent:#1ed760;
+  --onaccent:#000;
+  --live:#ff3b3b;
+  --r:12px;
+  --shadow:0 8px 24px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+
+/* ---------- Reset ---------- */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
+html,body{height:100%;margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;display:flex;flex-direction:column;overflow:hidden;animation:pageIn .6s var(--ease)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),opacity .2s var(--ease)}
+button:active:not(:disabled){transform:scale(.95)}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ---------- Accessibility ---------- */
+.skip{position:absolute;left:12px;top:-64px;z-index:100;background:#fff;color:#000;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .2s var(--ease)}
+.skip:focus{top:12px}
+.noscript{position:fixed;inset:auto 16px 16px;z-index:100;margin:0;padding:14px 18px;border-radius:12px;background:#fff;color:#000;font-weight:600;text-align:center}
+
+/* ---------- Utilities ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:999px;border:0;background:var(--raised);color:var(--ink);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;text-decoration:none}
+@media(hover:hover){.btn:hover{filter:brightness(1.2);transform:scale(1.03)}}
+.btn.pri{background:var(--accent);color:#000}
+
+.ib{width:42px;height:42px;border-radius:50%;border:0;background:var(--raised);display:grid;place-items:center;flex:none;position:relative}
+@media(hover:hover){.ib:hover:not(:disabled){background:var(--hover);transform:scale(1.06)}}
+.ib:disabled{opacity:.4;cursor:default}
+.ib.ghost{background:none;color:var(--mute);width:36px;height:36px}
+.ib[aria-pressed=true]{color:var(--accent)}
+.ib[aria-pressed=true] svg{fill:currentColor}
+
+.linkbtn{background:none;border:0;padding:0;color:inherit;font-size:inherit;text-decoration:none}
+@media(hover:hover){.linkbtn:hover{color:#fff;text-decoration:underline}}
+
+kbd{font:inherit;font-weight:600;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;margin-right:4px;color:var(--ink)}
+.k2{color:var(--mute);font-weight:700;font-size:.85rem}
+.spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:spin .8s linear infinite;margin:0 auto 14px}
+.spinning svg{animation:spin .8s linear infinite}
+
+/* ---------- Keyframes ---------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+@keyframes popOut{to{opacity:0;transform:scale(.96)}}
+@keyframes sheet{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sheetOut{to{opacity:0;transform:translateY(60px)}}
+@keyframes reveal{from{clip-path:inset(0 0 0 100% round 14px);opacity:.3}to{clip-path:inset(0 0 0 0 round 14px);opacity:1}}
+@keyframes starPop{0%{transform:scale(1)}40%{transform:scale(1.45) rotate(-8deg)}100%{transform:scale(1)}}
+@keyframes swapIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes vidIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+
+/* ---------- Reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
