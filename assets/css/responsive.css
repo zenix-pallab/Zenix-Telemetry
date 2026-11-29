@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Zenix Telemetry — responsive.css
+   Phones and tablets (<= 900px), short landscape screens, large desktops.
+   ========================================================================== */
+
+@media(max-width:900px){
+  :root{--hdr:54px}
+
+  /* Header: logo on the left, search + about on the right. Search expands to full width. */
+  .top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 10px 0 12px}
+  .logo{height:38px}
+  .sbtn{display:grid}
+  .top .search{display:none;flex:1}
+  .top .search>span{display:none}
+  .top .search input{padding-left:16px}
+  .top.searching{padding-left:6px}
+  .top.searching .brand,.top.searching .top-r{display:none}
+  .top.searching .search{display:block;animation:reveal .4s var(--ease)}
+  .top.searching .sback{display:grid}
+  input[type=search]{font-size:16px}
+
+  /* Page: player on top, scrolling channel list below, bottom navigation */
+  .app{display:flex;flex-direction:column;gap:0;padding:0}
+  main{flex:none;overflow:visible;gap:0}
+  .stage{border-radius:0;max-height:42dvh;box-shadow:none}
+  .meta{gap:0}
+  .mrow{padding:10px 14px}
+  .mrow h1{font-size:1.05rem}
+  .av.lg{width:44px;height:44px}
+  .ib{width:38px;height:38px}
+  .show{border-radius:0;padding:12px 14px}
+  .keys,.vol,.foot{display:none}
+  aside{flex:1;border-radius:0;overflow-y:auto}
+  .head{position:sticky;top:0}
+  #list{overflow:visible;flex:none}
+  .tabs{display:none}
+  .bnav{display:flex}
+  .toast{bottom:84px}
+
+  /* Dialogs become bottom sheets */
+  dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:20px 20px 0 0;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  dialog[open]{animation:sheet .4s var(--ease)}
+  dialog.closing{animation:sheetOut .25s var(--ease) forwards}
+  #dG,#dA{width:100%}
+  #dA{padding:0}
+  .grab{display:block}
+  #dA .grab{position:absolute;top:8px;left:50%;translate:-50% 0;z-index:5;margin:0;background:rgba(255,255,255,.6)}
+}
+
+/* Phone held sideways: the player goes full screen, so hide the nav */
+@media(max-height:500px) and (orientation:landscape){.bnav{display:none!important}}
+
+@media(max-width:560px){
+  .fbtn span{display:none}
+  .fbtn{padding:0;width:42px;justify-content:center}
+  .acts .opt{display:none}
+  .dev-links{grid-template-columns:1fr}
+}
+
+/* Large desktops */
+@media(min-width:1500px){
+  .app{grid-template-columns:minmax(0,1fr) 460px;gap:24px;padding:4px 28px 24px}
+  .top{padding:0 28px}
+}
+@media(min-width:1900px){
+  .app{grid-template-columns:minmax(0,1fr) 520px;gap:28px}
+  .mrow h1{font-size:1.5rem}
+  .st{font-size:1.25rem}
+}
