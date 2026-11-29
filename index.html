@@ -3,281 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zenix Telemetry: Free Live TV Channels</title>
+<meta name="description" content="Zenix Telemetry is a fast, free live TV player. Search thousands of public channels by country and category, with live rewind, program guide and a smooth mobile experience.">
+<meta name="application-name" content="Zenix Telemetry">
 <meta name="theme-color" content="#121212">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Cpath d='M14 12h14l22 40H36zM50 12H36L14 52h14z' fill='%231ed760'/%3E%3C/svg%3E">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEpUlEQVR42sWXTWhcVRTHf+fe92byMZOYRFNapdW2YlGkVRERN2LFuiruFLRdCIq47EYUQRFR3HQjlFLRjYpKNzXiQjHupAs/2vrR1tpWE2xD0kxikkkmM+/de1zcN50knUkTSfDA5c37mHv+9/z/95xzhWAG8P39/RvSND0A7AXuAIS1MQV+BwaiKDo4NjY2Wvcp9R+9vb2PAe+JyGZVZT1MRFDVYeC5iYmJrwEjAH19fbuBbwBU1WWgZI39K+BFxGb3j5ZKpUEpFAo3xXF8UkQ2Ah6wrK85wKjqSJIku2yhUHjNGPN4U+eyRmOxGcAbY7qttSo9PT0XjTG3aiDeLPo09SBrwIS9Zg4vIuK9/0t6e3ubK84I0hVDqqtSg7oF06ki1qBzKfjmbqJMHLJEruh8Stsb9xE9vAmdqjVbxWJ5xQZ3uYwfmYNIwCl0xviTJdJDZyBn4drdpVFztSsiQvXgL9gH+pEN7ZD41pGwgs6m+LkUunPZ0gSmE9xnFzMam0ZATMsVtVn8nzNU3z6J5AzUfKCj2ah50otTAaTXcI0M6Ufn0ZEK5E0L/0tFt2izKNKbJxkYovbpBaQnFyZfqu7Y4Ebn0HLSCH0xxg9exn83BsU4PGO1AAC8Ih0R1XdO4f+YRjpsQ0wKxIKWE9zILEQmOGqz6N+zpB9fgHxT3lcBIBOXTifMv3UicFmn0wo6k4TQL8kb7sPzMJdCLC1DvzIAdSq6Y9JvL1M9dBrpyV/lObkwhc67kNGdQjGHOzaE/6kEndGyoV85gKsgctSOnCU9Pob05EmHpoMwF/Cuv03iBoaDc7+ygmZWXEaMoKlSffV70lPj+Okk5Aaf0TRaIT18Ntyb64d+dQDqFFtBK4700mxYeT2FpUp0cyfSbhdnwjUDIGFHYCB6YUcjMZlQL0xXTLTzRvJv3o9E0tiuawbACMym2L2bkbt6YCZpCC9vibZ0oZNVogf7yT2/4/qpe1UAbHBu7u3DPrEFZhZMboRoazfEJmhkskr+xTuJHtmETiUrAmGuG/pEoSPC7tseONewK+jK4b66hPtiGOnOgfPZe6XtlXtCJV2ufqwMgEDVET29DbmlE+ZdeN5u0XNTuGNDVN/9FXdiHCnEYcPMOcztXeRf2hnKsJH/CMAKzCSYh/oxuzc1eDcCqZK+fw5Sj1Yc86//iCZ69b1O1sg9tY147xZ0orosFaZl6Kse2dhO9Mz20BlFJjwvxriBYfTcFLRZpDPC/TBO7ciZkCUNkDNozZN/eRfmtmKInLQGoE0RqGKf3BoKykQVygk4xR8fw30+BIWsyjlFbshTPXya9MthSDz6TxUdrSDtEfkDdxO6vaYIdPmWrCNCXdYX1jvGOQfeL852kgkzMkEL9TygoTHR6aRlal6+KV2Y1aSRkpvGTbK+2i1JQhqAtWpKjYgcXTD9ko5RGsNm11bdVT3KsSz+X2xaVRcRkaP/+8HElMvlK8aY/RLMZh+sx+FQASciVkTEGLO/XC5fMYAplUqDqrpHVYczELIOAERErKoOq+qeUqk0CBhbl1alUjlfLBY/8d57oC8ba308/yCKomfHx8d/rh/R/gV/PjpxCQFSlQAAAABJRU5ErkJggg==">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
-<title>Zenix Telemetry: Live TV</title>
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zenix">
+<link rel="canonical" href="https://zenix-telemetry.vercel.app/">
+
+<!-- Social preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zenix Telemetry">
+<meta property="og:title" content="Zenix Telemetry: Free Live TV Channels">
+<meta property="og:description" content="Search thousands of public live TV channels by country and category. Live rewind, program guide, built for phones and computers.">
+<meta property="og:url" content="https://zenix-telemetry.vercel.app/">
+<meta property="og:image" content="https://zenix-telemetry.vercel.app/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Icons -->
+<link rel="icon" href="assets/img/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
-<style>
-:root{--ease:cubic-bezier(.22,1,.36,1);--hdr:60px;--bg:#121212;--panel:#181818;--raised:#1f1f1f;--hover:#2a2a2a;--line:#2a2a2a;--ink:#fff;--mute:#b3b3b3;--accent:#1ed760;--onaccent:#000;--live:#ff3b3b;--r:12px;--shadow:0 8px 24px rgba(0,0,0,.5);color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
-html,body{height:100%;margin:0}
-body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;display:flex;flex-direction:column;overflow:hidden}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease),opacity .2s var(--ease)}
-button:active:not(:disabled){transform:scale(.95)}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
-[hidden]{display:none!important}
-/* header */
-.top{flex:none;height:var(--hdr);display:grid;grid-template-columns:1fr minmax(0,560px) 1fr;align-items:center;gap:12px;padding:0 20px}
-.brand{display:flex;align-items:center;color:#fff;text-decoration:none;min-width:0}
-.logo{height:40px;width:auto;display:block}
-.ov-logo .logo{height:56px;margin:0 auto 20px}
-.mark{width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;flex:none}
-.search{position:relative}
-.search>span{position:absolute;left:15px;top:50%;translate:0 -50%;color:var(--mute);pointer-events:none;display:flex}
-input[type=search]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:0 42px 0 44px;font-size:.95rem;font-weight:400;color:var(--ink);transition:background-color .2s var(--ease),border-color .2s var(--ease)}
-input[type=search]::placeholder{color:rgba(255,255,255,.45)}
-@media(hover:hover){input[type=search]:hover{background:rgba(255,255,255,.1)}}
-input[type=search]:focus{background:rgba(255,255,255,.1);border-color:#fff;box-shadow:0 0 0 1px #fff;outline:0}
-.sclear{position:absolute;right:6px;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--mute);display:grid;place-items:center;padding:0}
-@media(hover:hover){.sclear:hover{color:#fff;background:rgba(255,255,255,.1)}}
-.sclear svg{width:16px;height:16px}
-.shint{position:absolute;right:16px;top:50%;translate:0 -50%;margin:0;pointer-events:none;background:#333;border-color:#444;color:#aaa}
-.search:focus-within .shint,.search.has .shint{display:none}
-@media(hover:none){.shint{display:none}}
-input[type=search]::-webkit-search-cancel-button{display:none}
-/* layout */
-.app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:4px 20px 20px}
-main{min-width:0;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
-.stage{position:relative;background:#000;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;width:100%;max-height:72dvh;flex:none;box-shadow:var(--shadow);touch-action:none;user-select:none;-webkit-user-select:none}
-.stage.pfs{position:fixed;inset:0;z-index:60;width:100%;height:100dvh;max-height:none;aspect-ratio:auto;border-radius:0}
-:fullscreen.stage{border-radius:0;max-height:none}
-video{width:100%;height:100%;display:block;background:#000}
-.stage.cover video{object-fit:cover}
-.ov{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;padding:24px;color:#fff;background:radial-gradient(circle at 50% 30%,rgba(30,215,96,.16),transparent 62%),rgba(10,10,10,.92)}
-.ov.clear{background:transparent;pointer-events:none}
-.ov{transition:opacity .25s var(--ease)}
-.ov.out{opacity:0;pointer-events:none}
-.ov>div{animation:fadeUp .45s var(--ease)}
-.ov h2{margin:0 0 6px;font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:800}
-.ov p{margin:0 auto 18px;max-width:46ch;font-size:.92rem;color:rgba(255,255,255,.75)}
-.acts-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:spin .8s linear infinite;margin:0 auto 14px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.btn{padding:11px 22px;border-radius:999px;border:0;background:var(--raised);color:var(--ink);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}
-.ov .btn{background:rgba(255,255,255,.16);color:#fff}
-@media(hover:hover){.btn:hover{filter:brightness(1.2);transform:scale(1.03)}}
-.btn.pri,.ov .btn.pri{background:var(--accent);color:#000}
-/* player chrome */
-.tb{position:absolute;z-index:3;top:0;left:0;right:0;padding:max(12px,env(safe-area-inset-top)) 16px 26px;background:linear-gradient(rgba(0,0,0,.7),transparent);color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
-.tb b{font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.6);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ctl{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:30px 12px max(6px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;opacity:0;transition:opacity .2s}
-.stage.active .ctl,.stage.paused .ctl,.stage.active .tb,.stage.paused .tb{opacity:1}
-.tb,.ctl{transition:opacity .3s var(--ease),transform .3s var(--ease)}
-.ctl{transform:translateY(8px)}
-.tb{transform:translateY(-6px)}
-.stage.active .ctl,.stage.paused .ctl,.stage.active .tb,.stage.paused .tb{transform:none}
-.stage:not(.has) .ctl,.stage:not(.has) .tb,.stage.busy .ctl,.stage.busy .tb{display:none}
-.seek{--fill:var(--live);-webkit-appearance:none;appearance:none;display:block;width:100%;height:22px;margin:0;background:none;cursor:pointer}
-.seek.behind{--fill:#fff}
-.seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--fill) var(--p,100%),rgba(255,255,255,.3) var(--p,100%))}
-.seek::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.3)}
-.seek::-moz-range-progress{height:4px;border-radius:4px;background:var(--fill)}
-.seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--fill);border:0;margin-top:-5px}
-.seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--fill);border:0}
-.seek:disabled{cursor:default}
-.cr{display:flex;align-items:center;gap:2px}
-.sp{flex:1}
-.cb,.qbtn,.lv{background:none;border:0;color:#fff;border-radius:10px}
-.cb{width:40px;height:40px;display:grid;place-items:center}
-@media(hover:hover){.cb:hover,.qbtn:hover,.lv:hover{background:rgba(255,255,255,.14)}}
-#pp{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#000;margin-right:6px}
-@media(hover:hover){#pp:hover{background:var(--accent);transform:scale(1.06)}}
-.vol{width:80px;accent-color:#fff;margin:0 6px 0 0}
-.lv{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;font-weight:800;font-size:.82rem;letter-spacing:.05em;font-variant-numeric:tabular-nums}
-.lv::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55)}
-.lv.on{color:var(--live);cursor:default}
-.lv.on::before{background:var(--live)}
-@media(hover:hover){.lv.on:hover{background:none}}
-.qbtn{border-radius:999px;display:flex;align-items:center;gap:6px;padding:8px 10px;font-weight:600;font-size:.85rem}
-.menu{position:absolute;z-index:4;bottom:66px;right:12px;width:210px;max-height:60%;overflow:auto;background:rgba(24,24,24,.98);color:#fff;border-radius:8px;padding:6px;box-shadow:var(--shadow)}
-.menu{animation:pop .2s var(--ease);transform-origin:bottom right}
-.menu h3{margin:8px 10px 4px;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.55)}
-.menu button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:inherit;padding:9px 10px;border-radius:6px;text-align:left}
-@media(hover:hover){.menu button:hover{background:rgba(255,255,255,.1)}}
-.menu button[aria-checked=true]{color:var(--accent);font-weight:600}
-.menu button[aria-checked=true]::after{content:"✓"}
-.tap{position:absolute;z-index:3;top:0;bottom:0;width:32%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;color:#fff;background:rgba(255,255,255,.14);opacity:0;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.tap.l{left:0;border-radius:0 100% 100% 0/0 50% 50% 0}
-.tap.r{right:0;border-radius:100% 0 0 100%/50% 0 0 50%}
-.tap.show{animation:flash .6s ease-out}
-@keyframes flash{0%{opacity:1}100%{opacity:0}}
-/* info below player */
-.meta{display:grid;gap:14px}
-.mrow{display:flex;align-items:center;gap:14px}
-.mrow .grow{flex:1;min-width:0}
-.mrow h1{margin:0;font-size:1.3rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sub{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:.86rem;flex-wrap:wrap}
-.tag{display:inline-flex;align-items:center;gap:6px;color:var(--live);font-weight:800;font-size:.78rem;letter-spacing:.05em}
-.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.acts{display:flex;gap:8px;align-items:center}
-.ib{width:42px;height:42px;border-radius:50%;border:0;background:var(--raised);display:grid;place-items:center;flex:none}
-@media(hover:hover){.ib:hover:not(:disabled){background:var(--hover);transform:scale(1.06)}}
-.ib:disabled,.fbtn:disabled{opacity:.4;cursor:default}
-.ib.ghost{background:none;color:var(--mute);width:36px;height:36px}
-.fbtn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--raised);font-weight:700;font-size:.9rem}
-@media(hover:hover){.fbtn:hover:not(:disabled){background:var(--hover)}}
-.fbtn[aria-pressed=true]{background:var(--accent);color:#000}
-.fbtn[aria-pressed=true] svg,.ib[aria-pressed=true] svg{fill:currentColor}
-.ib[aria-pressed=true]{color:var(--accent)}
-.show{display:grid;gap:6px;width:100%;border:0;color:inherit;font:inherit;text-align:left;background:var(--panel);border-radius:var(--r);padding:14px 16px;cursor:pointer;animation:fadeUp .45s var(--ease)}
-@media(hover:hover){.show:hover{background:var(--raised)}}
-.show .k{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem}
-.show .more{display:inline-flex;align-items:center;gap:2px;letter-spacing:.02em;text-transform:none;font-size:.78rem;color:var(--accent)}
-.show .more svg{transform:rotate(-90deg)}
-.st{font-size:1.1rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.when{color:var(--mute);font-size:.85rem}
-.bar{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
-.bar[hidden]{display:none}
-.bar i{display:block;height:100%;background:var(--accent);transition:width .8s var(--ease)}
-.desc{color:var(--mute);font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.desc:empty{display:none}
-.spinning svg{animation:spin .8s linear infinite}
-#dG{width:min(540px,calc(100% - 24px))}
-.gh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.gh h2{margin:2px 0 0;font-size:1.2rem}
-.k2{color:var(--mute);font-weight:700;font-size:.85rem}
-.gb{overflow-y:auto;display:grid;gap:20px;margin:0 -6px;padding:0 6px 4px}
-.gsec{display:grid;gap:8px}
-.gsec h3{margin:0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.gsec h4{margin:0;font-size:1.1rem}
-.gmeta{display:block;color:var(--mute);font-size:.85rem}
-.gtext{margin:0;color:#d6d6d6;font-size:.93rem;line-height:1.6;white-space:pre-line}
-.chip2{justify-self:start;background:var(--raised);border-radius:999px;padding:3px 12px;font-size:.75rem;font-weight:700}
-.sch>div{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.sch time{color:var(--mute);font-size:.85rem;font-variant-numeric:tabular-nums;padding-top:2px}
-.sch b{display:block;font-weight:700}
-.sch p{margin:3px 0 0;color:var(--mute);font-size:.82rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gnote{color:var(--mute);font-size:.75rem;margin:0}
-.keys{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:.8rem}
-kbd{font:inherit;font-weight:600;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;margin-right:4px;color:var(--ink)}
-/* channel panel */
-aside{background:var(--panel);border-radius:var(--r);display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.head{background:var(--panel);z-index:2}
-.tabs{display:flex;gap:8px;padding:14px 14px 4px}
-.tabs button{border:0;background:var(--raised);color:var(--ink);padding:7px 16px;border-radius:999px;font-weight:700;font-size:.85rem}
-@media(hover:hover){.tabs button:hover{background:var(--hover)}}
-.tabs button[aria-pressed=true]{background:var(--accent);color:#000}
-.frow{display:flex;gap:8px;align-items:center;min-width:0;padding:8px 14px 10px}
-.pill{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;background:var(--raised);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;max-width:46%}
-.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;flex:1}
-.cats::-webkit-scrollbar{display:none}
-.cat{flex:none;border:0;background:var(--raised);color:var(--ink);padding:7px 14px;border-radius:999px;font-weight:700;font-size:.85rem}
-@media(hover:hover){.cat:hover{background:var(--hover)}}
-.cat[aria-pressed=true]{background:#fff;color:#000}
-#list{list-style:none;margin:0;padding:6px;overflow-y:auto;flex:1;overscroll-behavior:contain}
-.ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 6px 8px 8px;border-radius:8px;cursor:pointer}
-.ch{transition:background-color .2s var(--ease);animation:rowIn .45s var(--ease) both;animation-delay:calc(var(--i,0)*24ms)}
-@media(hover:hover){.ch:hover{background:var(--raised)}}
-.ch[aria-selected=true]{background:var(--raised)}
-.ch[aria-selected=true] .n{color:var(--accent)}
-.ch .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ch .s{font-size:.78rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ch.dead .t,.ch.dead .av{opacity:.5}
-.off{margin-left:8px;font-size:.7rem;font-weight:600;color:var(--live);border:1px solid currentColor;border-radius:6px;padding:0 6px}
-.av{width:48px;height:48px;border-radius:6px;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:.85rem;background:hsl(var(--h) 45% 28%);color:hsl(var(--h) 90% 88%);flex:none}
-.av.lg{width:56px;height:56px;border-radius:8px}
-.av.has{background:#fff}
-.av img{width:100%;height:100%;object-fit:contain;padding:5px}
-.note{padding:32px 20px;text-align:center;color:var(--mute)}
-.note b{display:block;color:var(--ink);margin-bottom:4px}
-.note .btn{margin-top:14px}
-.sk{display:flex;gap:12px;padding:10px}
-.sk i{display:block;border-radius:8px;background:linear-gradient(90deg,var(--raised) 25%,#2e2e2e 40%,var(--raised) 60%);background-size:300% 100%;animation:shimmer 1.4s linear infinite}
-.sk i:first-child{width:48px;height:48px}
-.sk div{flex:1;display:grid;gap:8px;align-content:center}
-.sk div i{height:11px}
-@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
-@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-dialog{border:0;box-shadow:var(--shadow);background:var(--panel);color:var(--ink);border-radius:12px;padding:16px;width:min(420px,calc(100% - 24px));max-height:80dvh}
-dialog[open]{display:flex;flex-direction:column;gap:12px}
-dialog::backdrop{background:rgba(0,0,0,.65);animation:fade .3s var(--ease)}
-dialog[open]{animation:pop .3s var(--ease)}
-dialog h2{margin:0;font-size:1.1rem}
-#cl{overflow-y:auto;display:grid;gap:2px;margin:0 -6px;padding:0 6px}
-.ci{display:flex;justify-content:space-between;gap:10px;border:0;background:none;color:var(--ink);text-align:left;padding:11px 10px;border-radius:8px;font-weight:700}
-@media(hover:hover){.ci:hover{background:var(--raised)}}
-.ci[aria-pressed=true]{color:var(--accent)}
-.ci em{font-style:normal;color:var(--mute);font-weight:400}
-.sep{padding:10px 10px 4px;font-size:.72rem;font-weight:600;color:var(--mute);border-top:1px solid var(--line);margin-top:6px}
-.dlg-s{position:relative}
-.dlg-s input{height:42px}
-.bnav{display:none;flex:none;justify-content:space-around;gap:4px;padding:10px 14px max(12px,env(safe-area-inset-bottom));background:rgba(24,24,24,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);position:relative;z-index:5}
-.bnav button{flex:1;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--mute);padding:0;font-size:.72rem;font-weight:700;letter-spacing:.02em}
-.bnav button i{position:relative;display:grid;place-items:center;width:60px;height:32px;border-radius:999px;transition:background-color .35s var(--ease),color .35s var(--ease)}
-.bnav button[aria-pressed=true]{color:#fff}
-.bnav button[aria-pressed=true] i{background:rgba(30,215,96,.2);color:var(--accent)}
-.bnav button[data-tab=fav][aria-pressed=true] svg{fill:currentColor}
-.bnav svg{transition:transform .35s var(--ease)}
-.bnav button[aria-pressed=true] svg{transform:scale(1.1)}
-.nb{position:absolute;top:-4px;right:6px;min-width:17px;height:17px;border-radius:9px;background:var(--accent);color:#000;font-size:.65rem;font-weight:800;display:grid;place-items:center;padding:0 4px;box-shadow:0 0 0 2px #181818}
-.toast{position:fixed;left:50%;bottom:28px;z-index:80;translate:-50% 0;max-width:calc(100% - 32px);background:#fff;color:#000;font-weight:700;font-size:.88rem;padding:11px 20px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
-.toast.on{opacity:1;transform:none}
-.sbtn,.sback{display:none}
-.ib.sbtn,.ib.sback{width:44px;height:44px;color:#fff}
-.fbtn[aria-pressed=true]:not(:disabled),.fbtn[aria-pressed=true]:hover:not(:disabled){background:var(--accent);color:#000}
-.stage.has:not(.active):not(.paused):not(.busy) video{cursor:none}
-.hud{position:absolute;top:14%;left:50%;translate:-50% 0;z-index:4;background:rgba(0,0,0,.72);color:#fff;font-weight:800;padding:8px 18px;border-radius:999px;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
-.hud.on{opacity:1}
-@media(min-width:1500px){.app{grid-template-columns:minmax(0,1fr) 460px;gap:24px;padding:4px 28px 24px}.top{padding:0 28px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-@media(max-width:900px){
- :root{--hdr:54px}
- body{overflow:hidden}
- .top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 10px 0 12px}
- .top .spacer{display:none}
- .top .search{display:none;flex:1}
- .top .search>span{display:none}
- .top .search input{padding-left:16px}
- .sbtn{display:grid}
- .top.searching{padding-left:6px}
- .top.searching .brand,.top.searching .sbtn{display:none}
- .top.searching .search{display:block;animation:fadeUp .3s var(--ease)}
- .top.searching .sback{display:grid}
- .app{display:flex;flex-direction:column;gap:0;padding:0}
- main{flex:none;overflow:visible;gap:0}
- .stage{border-radius:0;max-height:42dvh;box-shadow:none}
- .meta{gap:0}
- .mrow{padding:10px 14px}
- .mrow h1{font-size:1.05rem}.av.lg{width:44px;height:44px}
- .show{border-radius:0;padding:12px 14px}
- .keys,.vol{display:none}
- #dG{width:100%}
- aside{flex:1;border-radius:0;overflow-y:auto}
- .head{position:sticky;top:0}
- #list{overflow:visible;flex:none}
- input[type=search]{font-size:16px}
- .tabs{display:none}
- .bnav{display:flex}
- .toast{bottom:84px}
- .logo{height:38px}
- dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:18px 18px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
- dialog[open]{animation:sheet .38s var(--ease)}
-}
-@media(max-height:500px) and (orientation:landscape){.bnav{display:none!important}}
-@media(max-width:560px){.fbtn span{display:none}.fbtn{padding:0;width:42px;justify-content:center}.acts .opt{display:none}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+
+<!-- Styles (order matters) -->
+<link rel="stylesheet" href="assets/css/base.css?v=2.0.0">
+<link rel="stylesheet" href="assets/css/layout.css?v=2.0.0">
+<link rel="stylesheet" href="assets/css/player.css?v=2.0.0">
+<link rel="stylesheet" href="assets/css/components.css?v=2.0.0">
+<link rel="stylesheet" href="assets/css/responsive.css?v=2.0.0">
+
+<!-- Scripts (order matters; all deferred) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
+<script src="assets/js/config.js?v=2.0.0" defer></script>
+<script src="assets/js/utils.js?v=2.0.0" defer></script>
+<script src="assets/js/playlist.js?v=2.0.0" defer></script>
+<script src="assets/js/guide.js?v=2.0.0" defer></script>
+<script src="assets/js/player.js?v=2.0.0" defer></script>
+<script src="assets/js/ui.js?v=2.0.0" defer></script>
+<script src="assets/js/about.js?v=2.0.0" defer></script>
+<script src="assets/js/main.js?v=2.0.0" defer></script>
 </head>
 <body>
+<a class="skip" href="#list">Skip to channels</a>
+
 <header class="top" id="top">
-  <a class="brand" href="./" aria-label="Zenix Telemetry"><svg class="logo" viewBox="0 0 234 64" role="img" aria-label="Zenix Telemetry" xmlns="http://www.w3.org/2000/svg"><g fill="#fff"><path d="M0 0H44V9L16 31H44V40H0V31L28 9H0Z"/><rect x="56" y="0" width="44" height="9"/><rect x="56" y="15.5" width="44" height="9"/><rect x="56" y="31" width="44" height="9"/><path d="M112 0H123L145 25V0H156V40H145L123 15V40H112Z"/><rect x="168" y="0" width="10" height="40"/></g><path d="M190 0H203L234 40H221Z" style="fill:var(--accent)"/><path d="M221 0H234L203 40H190Z" style="fill:var(--accent);fill-opacity:.7"/><text x="0" y="62" fill="#fff" fill-opacity=".85" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="11" font-weight="600" textLength="234" lengthAdjust="spacing">TELEMETRY</text></svg></a>
+  <a class="brand" href="./" aria-label="Zenix Telemetry home"><svg class="logo" viewBox="0 0 234 64" role="img" aria-label="Zenix Telemetry" xmlns="http://www.w3.org/2000/svg"><g fill="#fff"><path d="M0 0H44V9L16 31H44V40H0V31L28 9H0Z"/><rect x="56" y="0" width="44" height="9"/><rect x="56" y="15.5" width="44" height="9"/><rect x="56" y="31" width="44" height="9"/><path d="M112 0H123L145 25V0H156V40H145L123 15V40H112Z"/><rect x="168" y="0" width="10" height="40"/></g><path d="M190 0H203L234 40H221Z" style="fill:var(--accent)"/><path d="M221 0H234L203 40H190Z" style="fill:var(--accent);fill-opacity:.7"/><text x="0" y="62" fill="#fff" fill-opacity=".85" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="11" font-weight="600" textLength="234" lengthAdjust="spacing">TELEMETRY</text></svg></a>
+
   <button class="ib ghost sback" id="sback" type="button" aria-label="Close search" data-ico="back"></button>
-  <div class="search"><span data-ico="search"></span><input id="q" type="search" placeholder="Search channels" aria-label="Search channels" autocomplete="off" enterkeyhint="search"><kbd class="shint">/</kbd><button type="button" class="sclear" aria-label="Clear search" data-ico="x" hidden></button></div>
-  <button class="ib ghost sbtn" id="sopen" type="button" aria-label="Search channels" data-ico="search"></button>
-  <div class="spacer"></div>
+  <div class="search" role="search">
+    <span data-ico="search"></span>
+    <input id="q" type="search" placeholder="Search channels" aria-label="Search channels" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <kbd class="shint">/</kbd>
+    <button type="button" class="sclear" aria-label="Clear search" data-ico="x" hidden></button>
+  </div>
+
+  <div class="top-r">
+    <button class="ib ghost sbtn" id="sopen" type="button" aria-label="Search channels" data-ico="search"></button>
+    <button class="ib ghost abtn" id="aboutTop" type="button" aria-label="About, developer, terms and privacy" aria-haspopup="dialog" data-ico="info"></button>
+  </div>
 </header>
 
 <div class="app">
-<main>
+<main id="main">
   <section class="stage" id="stage" aria-label="Video player">
     <video id="v" autoplay playsinline></video>
     <div class="tap l" id="tapL">−10s</div><div class="tap r" id="tapR">+10s</div><div class="hud" id="hud" role="status"></div>
@@ -321,10 +118,20 @@ dialog h2{margin:0;font-size:1.1rem}
       <span class="desc" id="showD"></span>
     </button>
   </section>
-  <div class="keys"><span><kbd>/</kbd>Search</span><span><kbd>Space</kbd>Play/Pause</span><span><kbd>←</kbd><kbd>→</kbd>10 sec</span><span><kbd>↑</kbd><kbd>↓</kbd>Volume</span><span><kbd>N</kbd>Next</span><span><kbd>P</kbd>Previous</span><span><kbd>S</kbd>Star</span><span><kbd>F</kbd>Fullscreen</span><span><kbd>M</kbd>Mute</span></div>
+
+  <div class="keys" aria-label="Keyboard shortcuts">
+    <span><kbd>/</kbd>Search</span><span><kbd>Space</kbd>Play/Pause</span><span><kbd>←</kbd><kbd>→</kbd>10 sec</span><span><kbd>↑</kbd><kbd>↓</kbd>Volume</span><span><kbd>N</kbd>Next</span><span><kbd>P</kbd>Previous</span><span><kbd>S</kbd>Star</span><span><kbd>F</kbd>Fullscreen</span><span><kbd>M</kbd>Mute</span>
+  </div>
+
+  <footer class="foot">
+    <span>© <span id="yr">2026</span> Zenix Telemetry</span>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <button class="linkbtn" id="aboutBtn" type="button" aria-haspopup="dialog">Developer</button>
+  </footer>
 </main>
 
-<aside>
+<aside aria-label="Channels">
   <div class="head">
     <div class="tabs" role="group" aria-label="Show">
       <button type="button" data-tab="all" aria-pressed="true">All</button>
@@ -342,660 +149,55 @@ dialog h2{margin:0;font-size:1.1rem}
 </div>
 
 <nav class="bnav" aria-label="Library">
-  <button type="button" data-tab="all" aria-pressed="true"><i data-ico="tv" data-s="22"></i>All</button>
-  <button type="button" data-tab="recent" aria-pressed="false"><i data-ico="clock" data-s="22"></i>Recent</button>
+  <button type="button" data-tab="all" aria-pressed="true"><i data-ico="tv" data-s="22"></i><span>All</span></button>
+  <button type="button" data-tab="recent" aria-pressed="false"><i data-ico="clock" data-s="22"></i><span>Recent</span></button>
   <button type="button" data-tab="fav" aria-pressed="false"><i data-ico="star" data-s="22"><b class="nb" id="navBadge" hidden></b></i><span id="navFav">Favorites</span></button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<dialog id="dG" aria-labelledby="gT">
+<!-- Program details -->
+<dialog class="sheet" id="dG" aria-labelledby="gT">
   <div class="gh"><div><div class="k2" id="gK"></div><h2 id="gT"></h2></div><button class="ib ghost" id="gX" type="button" aria-label="Close" data-ico="x"></button></div>
   <div class="gb" id="gB"></div>
 </dialog>
 
-<dialog id="dC">
-  <h2>Choose a country</h2>
+<!-- Country picker -->
+<dialog class="sheet" id="dC" aria-labelledby="cT">
+  <h2 id="cT">Choose a country</h2>
   <div class="search dlg-s"><span data-ico="search"></span><input id="cq" type="search" placeholder="Search countries" aria-label="Search countries" autocomplete="off"><button type="button" class="sclear" aria-label="Clear" data-ico="x" hidden></button></div>
   <div id="cl"></div>
 </dialog>
 
-<script>
-/* ===== Settings ===== */
-const PLAYLIST = "https://iptv-org.github.io/iptv/index.m3u";
-const PROXY = "https://zenix-telemetry.gpallab726.workers.dev";
-const PAGE = 100, DEAD_MS = 5 * 60 * 1000, PLAYLIST_TTL = 6 * 3600 * 1000;
-const CAT_NAME = {Animation:"Cartoon", Undefined:"Others", Uncategorized:"Others"};
-const CAT_ORDER = ["News","Sports","Movies","Entertainment","Music","Kids","Cartoon","Comedy","Documentary","Series","Education","Religious","Lifestyle","Cooking","Travel","Science","Business","Culture","Family","Classic","Outdoor","Relax","Weather","Auto","Shop","General","Public","Legislative","Interactive","Others"];
+<!-- About / developer -->
+<dialog class="sheet" id="dA" aria-labelledby="aT">
+  <button class="ib sheet-x" id="aX" type="button" aria-label="Close" data-ico="x"></button>
+  <div class="dev">
+    <figure class="dev-hero">
+      <img src="assets/img/developer.jpg" width="960" height="720" alt="Pallab Ghosh, developer of Zenix Telemetry" loading="lazy" decoding="async">
+      <figcaption>
+        <span class="k2">Developer of Zenix Telemetry</span>
+        <h2 id="aT">Pallab Ghosh</h2>
+      </figcaption>
+    </figure>
 
-const $ = s => document.querySelector(s);
-const ICONS = {
-  signal:'<path d="M4 9a11 11 0 0 1 16 0M7 12.5a6.5 6.5 0 0 1 10 0M10 16a2.5 2.5 0 0 1 4 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/>',
-  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
-  prev:'<path d="M6 5v14M19 5l-9 7 9 7z"/>', next:'<path d="M18 5v14M5 5l9 7-9 7z"/>',
-  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-  cog:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
-  refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
-  x:'<path d="M6 6l12 12M18 6 6 18"/>',
-  back:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
-  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  tv:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/>',
-  play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', pause:'<path d="M8 5v14M16 5v14" stroke-width="3"/>',
-  vol:'<path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',
-  muted:'<path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>',
-  pip:'<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor"/>',
-  full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', chev:'<path d="m6 9 6 6 6-6"/>'
-};
-const ico = (n, s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
-document.querySelectorAll("[data-ico]").forEach(e => e.insertAdjacentHTML("afterbegin", ico(e.dataset.ico, +e.dataset.s || (e.classList.contains("mark") ? 18 : 20))));
+    <div class="dev-links">
+      <a class="dl" href="https://github.com/zenix-pallab" target="_blank" rel="noopener noreferrer me"><i data-ico="github"></i><span><b>GitHub</b><small>@zenix-pallab</small></span></a>
+      <a class="dl" href="https://www.instagram.com/zenix_pallab" target="_blank" rel="noopener noreferrer me"><i data-ico="instagram"></i><span><b>Instagram</b><small>@zenix_pallab</small></span></a>
+      <a class="dl" href="https://x.com/zenix_pallab" target="_blank" rel="noopener noreferrer me"><i data-ico="xlogo"></i><span><b>X (Twitter)</b><small>@zenix_pallab</small></span></a>
+      <a class="dl" href="https://zenix-pallab.netlify.app/" target="_blank" rel="noopener noreferrer me"><i data-ico="globe"></i><span><b>Portfolio</b><small>zenix-pallab.netlify.app</small></span></a>
+      <a class="dl" href="https://linktr.ee/zenix_pallab" target="_blank" rel="noopener noreferrer me"><i data-ico="link"></i><span><b>Linktree</b><small>/zenix_pallab</small></span></a>
+      <a class="dl" href="https://www.facebook.com/share/18Mc2tV4Ag/" target="_blank" rel="noopener noreferrer me"><i data-ico="facebook"></i><span><b>Facebook</b><small>Pallab Ghosh</small></span></a>
+    </div>
 
-document.querySelectorAll(".search").forEach(w => {
-  const i = w.querySelector("input"), b = w.querySelector(".sclear");
-  const sync = () => { w.classList.toggle("has", !!i.value); if (b) b.hidden = !i.value; };
-  i.addEventListener("input", sync); i.addEventListener("keydown", e => { if (e.key === "Enter") i.blur(); });
-  if (b) b.onclick = () => { i.value = ""; sync(); i.dispatchEvent(new Event("input")); i.focus(); };
-});
-const store = {
-  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch{ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} }
-};
-const idb = (() => {
-  let db; const open = () => db || (db = new Promise((res, rej) => { const r = indexedDB.open("drishyo", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
-  const run = async (mode, fn) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction("kv", mode); const q = fn(t.objectStore("kv")); t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error); }); };
-  return { get: k => run("readonly", s => s.get(k)).catch(() => null), set: (k, v) => run("readwrite", s => s.put(v, k)).catch(() => {}) };
-})();
+    <a class="btn pri dev-mail" href="mailto:zenix.pallab@gmail.com?subject=Zenix%20Telemetry"><i data-ico="mail" data-s="18"></i>Email me</a>
+    <a class="dev-src" href="https://github.com/zenix-pallab/Zenix-Telemetry" target="_blank" rel="noopener noreferrer"><i data-ico="github" data-s="16"></i>View the source code on GitHub</a>
 
-const LOGO = $(".logo").outerHTML;
-const video = $("#v"), stage = $("#stage"), ov = $("#ov"), list = $("#list"), menu = $("#menu"), qbtn = $("#qbtn"), seek = $("#seek");
-let channels = [], byUrl = new Map(), cos = [], filtered = [], shown = 0, hls = null, current = null, tab = "all", timer = 0, runId = 0, recovered = false, dragging = false;
-let F = {co:"", ca:"", ...store.get("dk:f", {})};
-const favs = new Set(store.get("dk:favs", []));
-const viaSet = new Set(store.get("dk:via", []));
-let recent = store.get("dk:recent", []);
-const regions = (() => { try{ return new Intl.DisplayNames(["en"], {type:"region"}); }catch{ return null; } })();
-const isDead = c => c.deadAt && Date.now() - c.deadAt < DEAD_MS;
+    <p class="dev-note">Found a bug or have an idea? Email me or send a message on Instagram.</p>
+    <nav class="dev-legal" aria-label="Legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></nav>
+    <p class="ver">Zenix Telemetry v2.0.0</p>
+  </div>
+</dialog>
 
-function country(code){
-  if (!code) return {code:"??", name:"International", flag:"🌐"};
-  let c = code.toUpperCase(); if (c === "UK") c = "GB";
-  let name = c; try{ name = regions?.of(c) || c; }catch{}
-  const flag = /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) : "🌐";
-  return {code:c, name, flag};
-}
-function parse(text){
-  const out = []; let m = null;
-  for (const raw of text.split(/\r?\n/)){
-    const l = raw.trim();
-    if (l.startsWith("#EXTINF")){
-      const a = k => (l.match(new RegExp(k + '="([^"]*)"')) || [])[1] || "";
-      const id = a("tvg-id").split("@")[0];
-      const cats = (a("group-title") || "Others").split(";").map(s => s.trim()).filter(Boolean).map(s => CAT_NAME[s] || s);
-      m = { name: l.slice(l.lastIndexOf(",") + 1).trim() || "Untitled", logo: a("tvg-logo"), epgId: id,
-            cats: cats.length ? cats : ["Others"], country: country((id.match(/\.([a-z]{2,3})$/i) || [])[1] || "") };
-      if (m.cats.includes("XXX")) m = null;
-    } else if (l && l[0] !== "#" && m){ out.push({...m, url:l}); m = null; }
-  }
-  return out.sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric:true}));
-}
-function avatar(c, big){
-  const d = document.createElement("div"); d.className = "av" + (big ? " lg" : "");
-  let h = 0; for (const ch of c.name) h = (h * 31 + ch.charCodeAt(0)) % 360;
-  d.style.setProperty("--h", h);
-  d.textContent = c.name.replace(/[^\p{L}\p{N} ]/gu, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "TV";
-  if (c.logo){ const i = new Image(); i.alt = ""; i.referrerPolicy = "no-referrer"; i.onload = () => { d.textContent = ""; d.classList.add("has"); d.append(i); }; i.src = c.logo; }
-  return d;
-}
-
-/* ===== Program guide (needs the Worker) ===== */
-const epgData = new Map(), epgErr = new Map();
-const norm = s => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-const norm2 = s => norm((s || "").replace(/\b(hd|sd|fhd|uhd|4k|tv|channel)\b/gi, ""));
-const core = s => norm((s || "").replace(/\.[a-z]{2,3}(@.*)?$/i, "").replace(/\s*[\(\[][^\)\]]*[\)\]]/g, "")).replace(/fhd|uhd|hd|sd|4k/g, "");
-const clean = s => (s || "").replace(/\s*[\(\[][^\)\]]*[\)\]]/g, "");
-const dec = s => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'");
-const xt = s => {
-  const m = (s || "").match(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)?\s*([+-])?(\d\d)?(\d\d)?/); if (!m) return 0;
-  const off = m[7] ? (m[7] === "-" ? -1 : 1) * (+m[8] * 60 + +m[9]) : 0;
-  return Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)) - off * 60000;
-};
-async function loadEPG(cc){
-  if (!PROXY || cc === "??" || epgData.has(cc)) return;
-  epgData.set(cc, "loading");
-  try{
-    const r = await fetch(`${PROXY}/epg?cc=${cc === "GB" ? "UK" : cc}`); if (!r.ok) throw new Error("HTTP " + r.status);
-    const buf = new Uint8Array(await r.arrayBuffer());
-    const txt = buf[0] === 0x1f && buf[1] === 0x8b ? await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text() : new TextDecoder().decode(buf);
-    const progs = new Map(), names = new Map(), now = Date.now(), lim = now + 18 * 3600e3;
-    const put = (k, id) => { if (k && !names.has(k)) names.set(k, id); };
-    const cores = new Map(), putc = (v, id) => { const k = core(v); if (k && !cores.has(k)) cores.set(k, id); };
-    for (const m of txt.matchAll(/<channel id="([^"]+)">([\s\S]*?)<\/channel>/g)){
-      put(norm(m[1]), m[1]); put(norm2(m[1]), m[1]); putc(m[1], m[1]);
-      for (const n of m[2].matchAll(/<display-name[^>]*>([^<]*)</g)){ const v = dec(n[1]); put(norm(v), m[1]); put(norm2(v), m[1]); putc(v, m[1]); }
-    }
-    for (const m of txt.matchAll(/<programme ([^>]*)>([\s\S]*?)<\/programme>/g)){
-      const a = m[1], ch = /channel="([^"]*)"/.exec(a)?.[1], s = xt(/start="([^"]*)"/.exec(a)?.[1]), e = xt(/stop="([^"]*)"/.exec(a)?.[1]);
-      if (!ch || e < now || s > lim) continue;
-      const g = re => dec((m[2].match(re) || [])[1] || "").trim();
-      const t = g(/<title[^>]*>([^<]*)</); if (!t) continue;
-      (progs.get(ch) || progs.set(ch, []).get(ch)).push({s, e, t, d:g(/<desc[^>]*>([^<]*)</).slice(0, 600), k:g(/<category[^>]*>([^<]*)</)});
-    }
-    for (const a of progs.values()) a.sort((x, y) => x.s - y.s);
-    epgData.set(cc, {progs, names, cores, bgs:new Map(), n:progs.size, ids:[...progs.keys()].slice(0, 14)}); refreshGuide();
-  }catch(e){ epgErr.set(cc, String((e && e.message) || e)); epgData.set(cc, "none"); refreshGuide(); }
-}
-const bg = s => { const m = new Map(); for (let i = 0; i < s.length - 1; i++){ const g = s.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); } return m; };
-const dice = (A, a, B, b) => { if (a.length < 2 || b.length < 2) return 0; let x = 0; for (const [g, n] of A) x += Math.min(n, B.get(g) || 0); return 2 * x / (a.length + b.length - 2); };
-function nearest(c, d){
-  const qs = [core(c.epgId), core(clean(c.name))].filter(Boolean).map(q => [q, bg(q)]), out = [];
-  for (const [k, id] of d.cores){
-    if (!d.progs.has(id)) continue;
-    const B = d.bgs.get(k) || d.bgs.set(k, bg(k)).get(k); let best = 0;
-    for (const [q, A] of qs) best = Math.max(best, dice(A, q, B, k));
-    out.push({id, score: best});
-  }
-  out.sort((a, b) => b.score - a.score);
-  const seen = new Set(); return out.filter(o => !seen.has(o.id) && seen.add(o.id)).slice(0, 5);
-}
-function guideFor(c, fuzzy){
-  const d = epgData.get(c.country.code); if (!d || typeof d === "string") return null;
-  if (c._k === undefined){
-    c._k = null;
-    const base = c.epgId.replace(/\.[a-z]{2,3}$/i, "");
-    for (const v of [c.epgId, base, clean(c.name)]){
-      const k = d.names.get(norm(v)) || d.names.get(norm2(v)) || d.cores.get(core(v));
-      if (k && d.progs.has(k)){ c._k = k; break; }
-    }
-  }
-  if (c._k) return d.progs.get(c._k);
-  if (!fuzzy) return null;
-  if (c._kf === undefined){ c._near = nearest(c, d); c._kf = c._near[0] && c._near[0].score >= .82 ? c._near[0].id : null; }
-  return c._kf ? d.progs.get(c._kf) : null;
-}
-function nowOf(c, fuzzy){
-  const arr = guideFor(c, fuzzy); if (!arr) return null;
-  const t = Date.now(), i = arr.findIndex(p => p.s <= t && t < p.e);
-  if (i >= 0) return {now: arr[i], next: arr.slice(i + 1, i + 4)};
-  const j = arr.findIndex(p => p.s > t);
-  return j < 0 ? null : {now: null, next: arr.slice(j, j + 4)};
-}
-const fmtT = t => new Date(t).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const leftTxt = e => { const m = Math.max(1, Math.round((e - Date.now()) / 60000)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min left` : `${m} min left`; };
-const durTxt = p => { const m = Math.round((p.e - p.s) / 60000); return m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? " " + m % 60 + " min" : ""}` : `${m} min`; };
-const textual = k => /\p{L}/u.test(k || "") ? k : "";   // some guides use numeric category codes; hide those
-function showEPG(){
-  const box = $("#show"), dlg = $("#dG"); box.hidden = true;
-  const g = current && nowOf(current, true);
-  if (!g){ if (dlg.open) dlg.close(); return; }          // no schedule: show nothing at all
-  const p = g.now || g.next[0];
-  box.hidden = false;
-  $("#showK").textContent = g.now ? "On now" : "Up next";
-  $("#showT").textContent = p.t;
-  $("#showWhen").textContent = g.now ? `${fmtT(p.s)} – ${fmtT(p.e)}  ·  ${leftTxt(p.e)}` : `Starts at ${fmtT(p.s)}`;
-  $("#showBar").hidden = !g.now;
-  if (g.now) $("#showB").style.width = Math.min(100, (Date.now() - p.s) / (p.e - p.s) * 100) + "%";
-  $("#showD").textContent = p.d || "";
-  if (dlg.open) buildGuide();
-}
-function buildGuide(){
-  const g = current && nowOf(current, true), box = $("#gB"); if (!g) return;
-  $("#gK").textContent = `${current.country.flag} ${current.name}`;
-  $("#gT").textContent = g.now ? "What's on now" : "Up next";
-  box.replaceChildren();
-  const p = g.now;
-  if (p){
-    const s = el("section", "gsec"); s.append(el("h3", null, "On now"), el("h4", null, p.t));
-    s.append(el("span", "gmeta", `${fmtT(p.s)} – ${fmtT(p.e)}  (${durTxt(p)})  ·  ${leftTxt(p.e)}`));
-    const bar = el("div", "bar"), i = document.createElement("i"); i.style.width = Math.min(100, (Date.now() - p.s) / (p.e - p.s) * 100) + "%"; bar.append(i); s.append(bar);
-    if (textual(p.k)) s.append(el("span", "chip2", textual(p.k)));
-    if (p.d) s.append(el("p", "gtext", p.d));
-    box.append(s);
-  }
-  const up = (guideFor(current, true) || []).filter(q => q.s > Date.now()).slice(0, 8);
-  if (up.length){
-    const s = el("section", "gsec"), list = el("div", "sch"); s.append(el("h3", null, "Coming up"));
-    for (const q of up){
-      const r = el("div"), body = el("div"); body.append(el("b", null, q.t), el("span", "gmeta", durTxt(q) + (textual(q.k) ? "  ·  " + textual(q.k) : "")));
-      if (q.d) body.append(el("p", null, q.d));
-      r.append(el("time", null, fmtT(q.s)), body); list.append(r);
-    }
-    s.append(list); box.append(s);
-  }
-  box.append(el("p", "gnote", "Times are in your local time. Program details come from a free community guide, so they may not always be accurate."));
-}
-$("#show").onclick = () => { buildGuide(); $("#dG").showModal(); };
-$("#gX").onclick = () => $("#dG").close();
-$("#dG").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-function refreshGuide(){ showEPG(); for (const c of filtered.slice(0, shown)){ if (c.sub) c.sub.textContent = subText(c); paintRow(c); } }
-setInterval(refreshGuide, 60000);
-const subText = c => { const g = nowOf(c); return g && g.now ? `Now: ${g.now.t}` : `${c.country.flag} ${c.country.name}, ${c.cats[0]}`; };
-
-/* ===== Overlay ===== */
-let ovT = 0;
-function overlay({spinner, title, text, actions = [], clear, logo} = {}){
-  clearTimeout(ovT); ov.hidden = false; ov.className = "ov" + (clear ? " clear" : ""); ov.replaceChildren(); stage.classList.toggle("busy", !clear);
-  const box = document.createElement("div");
-  if (logo){ const l = document.createElement("div"); l.className = "ov-logo"; l.innerHTML = LOGO; box.append(l); }
-  if (spinner){ const s = document.createElement("div"); s.className = "spin"; box.append(s); }
-  if (title){ const h = document.createElement("h2"); h.textContent = title; box.append(h); }
-  if (text){ const p = document.createElement("p"); p.textContent = text; box.append(p); }
-  if (actions.length){
-    const r = document.createElement("div"); r.className = "acts-row";
-    for (const [label, fn, pri] of actions){ const b = document.createElement("button"); b.type = "button"; b.className = "btn" + (pri ? " pri" : ""); b.textContent = label; b.onclick = fn; r.append(b); }
-    box.append(r);
-  }
-  ov.append(box);
-}
-const hideOverlay = () => { stage.classList.remove("busy"); ov.classList.add("out"); clearTimeout(ovT); ovT = setTimeout(() => { ov.hidden = true; }, 260); };
-function idle(){
-  const last = byUrl.get(recent[0]), actions = [];
-  if (last) actions.push([`Resume ${last.name}`, () => start(last), true]);
-  overlay({logo:true, title:"Pick a channel to start watching", text:"Search by name, or choose a country and category.", actions});
-}
-
-/* ===== Channel list ===== */
-const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) renderMore(); }, {rootMargin:"400px"});
-function paintRow(c){
-  if (!c.el) return;
-  const dead = isDead(c); c.el.classList.toggle("dead", !!dead);
-  const n = c.el.querySelector(".n"), tag = n.querySelector(".off");
-  if (dead && !tag){ const b = document.createElement("span"); b.className = "off"; b.textContent = "Offline"; n.append(b); }
-  else if (!dead && tag) tag.remove();
-}
-function row(c){
-  const li = document.createElement("li"); li.className = "ch"; li.setAttribute("role", "option"); li.tabIndex = 0;
-  if (c === current) li.setAttribute("aria-selected", "true");
-  const t = document.createElement("div"); t.className = "t";
-  const n = document.createElement("div"); n.className = "n"; n.textContent = c.name;
-  const s = document.createElement("div"); s.className = "s"; s.textContent = subText(c);
-  t.append(n, s);
-  const b = document.createElement("button"); b.type = "button"; b.className = "ib ghost"; b.innerHTML = ico("star", 18);
-  b.setAttribute("aria-label", `Favorite ${c.name}`); b.setAttribute("aria-pressed", favs.has(c.url));
-  b.onclick = e => { e.stopPropagation(); toggleFav(c); };
-  li.append(avatar(c), t, b);
-  li.onclick = () => start(c);
-  li.onkeydown = e => {
-    if (e.target !== li) return;
-    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); start(c); }
-    else if (e.key === "ArrowDown" || e.key === "ArrowUp"){
-      e.preventDefault(); const dn = e.key === "ArrowDown"; let n = dn ? li.nextElementSibling : li.previousElementSibling;
-      while (n && !n.classList.contains("ch")) n = dn ? n.nextElementSibling : n.previousElementSibling;
-      n?.focus();
-    }
-  };
-  c.el = li; c.star = b; c.sub = s; paintRow(c); return li;
-}
-function renderMore(){
-  list.querySelector(".moreli")?.remove();
-  const frag = document.createDocumentFragment();
-  filtered.slice(shown, shown + PAGE).forEach((c, k) => { const li = row(c); li.style.setProperty("--i", Math.min(k, 10)); frag.append(li); });
-  shown += PAGE; list.append(frag);
-  if (shown < filtered.length){ const li = document.createElement("li"); li.className = "moreli"; li.style.height = "1px"; list.append(li); io.observe(li); }
-}
-function note(html, btn){
-  const li = document.createElement("li"); li.className = "note"; li.innerHTML = html;
-  if (btn){ const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = btn[0]; b.onclick = btn[1]; li.append(b); }
-  list.append(li);
-}
-function applyFilters(){
-  const q = $("#q").value.trim().toLowerCase(); let base;
-  if (tab === "recent") base = recent.map(u => byUrl.get(u)).filter(Boolean);
-  else if (tab === "fav") base = channels.filter(c => favs.has(c.url));
-  else base = channels.filter(c => (!F.co || c.country.code === F.co) && (!F.ca || c.cats.includes(F.ca)));
-  filtered = q ? base.filter(c => c.name.toLowerCase().includes(q)) : base;
-  io.disconnect(); shown = 0; list.replaceChildren(); list.scrollTop = 0; $("aside").scrollTop = 0;
-  drawFilters();
-  if (!filtered.length){
-    if (tab === "recent" && !q) note("<b>Nothing watched yet</b>Channels you watch will show up here.");
-    else if (tab === "fav" && !q) note("<b>No favorites yet</b>Tap the star on any channel to save it here.");
-    else note("<b>No channels found</b>Try a different spelling, or clear the filters.", ["Clear filters", () => { $("#q").value = ""; F.co = F.ca = ""; saveF(); }]);
-    return;
-  }
-  renderMore();
-}
-function drawFilters(){
-  $("#frow").hidden = tab !== "all";
-  const c0 = cos.find(x => x.code === F.co);
-  $("#clabel").textContent = c0 ? `${c0.flag} ${c0.name}` : "All countries";
-  const counts = new Map();
-  for (const c of channels) if (!F.co || c.country.code === F.co) for (const k of c.cats) counts.set(k, (counts.get(k) || 0) + 1);
-  if (F.ca && !counts.has(F.ca)) F.ca = "";
-  const rank = k => { const i = CAT_ORDER.indexOf(k); return i < 0 ? 99 : i; };
-  const keys = [...counts.keys()].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
-  const box = $("#cats"), sig = keys.join("|");
-  if (box.dataset.sig !== sig){            // rebuild only when the set of categories changes, so the row never jumps
-    box.dataset.sig = sig; box.replaceChildren();
-    for (const k of ["", ...keys]){
-      const b = document.createElement("button"); b.type = "button"; b.className = "cat"; b.textContent = k || "All"; b.dataset.k = k;
-      b.onclick = () => { F.ca = k; saveF(); }; box.append(b);
-    }
-  }
-  for (const b of box.children) b.setAttribute("aria-pressed", b.dataset.k === F.ca);
-}
-function saveF(){ store.set("dk:f", F); applyFilters(); }
-function reveal(c){ if (filtered.indexOf(c) < 0) return; while (filtered.indexOf(c) >= shown) renderMore(); c.el?.scrollIntoView({block:"nearest"}); }
-function favLabel(){ const t = favs.size ? `Favorites (${favs.size})` : "Favorites"; $("#tabFav").textContent = t; const nb = $("#navBadge"); nb.hidden = !favs.size; nb.textContent = favs.size; }
-function toggleFav(c){
-  favs.has(c.url) ? favs.delete(c.url) : favs.add(c.url);
-  store.set("dk:favs", [...favs]); favLabel();
-  c.star?.setAttribute("aria-pressed", favs.has(c.url));
-  if (c === current) syncFav();
-  if (tab === "fav") applyFilters();
-}
-function syncFav(){
-  const on = current && favs.has(current.url);
-  $("#fav").setAttribute("aria-pressed", !!on); $("#fav").setAttribute("aria-label", on ? "Remove from favorites" : "Add to favorites");
-  $("#favT").textContent = on ? "Saved" : "Favorite";
-}
-
-/* country picker: India pinned on top, then A to Z (India included) */
-const dC = $("#dC");
-function renderCountries(q = ""){
-  const box = $("#cl"), ql = q.trim().toLowerCase(); box.replaceChildren();
-  const item = (code, label, n) => {
-    const b = document.createElement("button"); b.type = "button"; b.className = "ci"; b.setAttribute("aria-pressed", F.co === code);
-    b.innerHTML = "<span></span><em></em>"; b.firstChild.textContent = label; b.lastChild.textContent = n.toLocaleString();
-    b.onclick = () => { F.co = code; F.ca = ""; saveF(); dC.close(); }; box.append(b);
-  };
-  if (!ql){
-    item("", "🌐 All countries", channels.length);
-    const i = cos.find(x => x.code === "IN"); if (i) item("IN", `${i.flag} ${i.name}`, i.n);
-    const s = document.createElement("div"); s.className = "sep"; s.textContent = "A to Z"; box.append(s);
-  }
-  for (const x of cos) if (!ql || x.name.toLowerCase().includes(ql)) item(x.code, `${x.flag} ${x.name}`, x.n);
-}
-$("#cbtn").onclick = () => { $("#cq").value = ""; renderCountries(); dC.showModal(); };
-$("#cq").addEventListener("input", e => renderCountries(e.target.value));
-dC.addEventListener("click", e => { if (e.target === dC) dC.close(); });
-
-/* ===== Quality and audio menu ===== */
-function buildMenu(){
-  menu.replaceChildren();
-  const lv = hls?.levels || [], at = hls?.audioTracks || [];
-  qbtn.hidden = !(lv.length > 1 || at.length > 1);
-  if (qbtn.hidden) return;
-  const section = (title, items) => {
-    const h = document.createElement("h3"); h.textContent = title; menu.append(h);
-    for (const [label, on, fn] of items){ const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitemradio"); b.setAttribute("aria-checked", on); b.innerHTML = "<span></span>"; b.firstChild.textContent = label; b.onclick = () => { fn(); menu.hidden = true; buildMenu(); }; menu.append(b); }
-  };
-  if (lv.length > 1){
-    const items = [["Auto", hls.autoLevelEnabled, () => { hls.currentLevel = -1; }]];
-    lv.map((l, i) => [l, i]).sort((a, b) => (b[0].height || 0) - (a[0].height || 0) || b[0].bitrate - a[0].bitrate)
-      .forEach(([l, i]) => items.push([l.height ? `${l.height}p` : `${Math.round(l.bitrate / 1000)} kbps`, !hls.autoLevelEnabled && hls.currentLevel === i, () => { hls.currentLevel = i; }]));
-    section("Quality", items);
-  }
-  if (at.length > 1) section("Audio", at.map((a, i) => [a.name || a.lang || `Track ${i + 1}`, hls.audioTrack === i, () => { hls.audioTrack = i; }]));
-  const cur = hls.levels[hls.currentLevel];
-  $("#qlabel").textContent = hls.autoLevelEnabled ? (cur?.height ? `Auto (${cur.height}p)` : "Auto") : (cur?.height ? `${cur.height}p` : "Custom");
-}
-qbtn.onclick = e => { e.stopPropagation(); buildMenu(); menu.hidden = !menu.hidden; };
-document.addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
-
-/* ===== Controls: live timeline ===== */
-let hideT;
-function poke(){ stage.classList.add("active"); clearTimeout(hideT); hideT = setTimeout(() => { if (menu.hidden && !dragging) stage.classList.remove("active"); }, 3000); }
-["pointermove", "pointerdown", "keydown"].forEach(ev => stage.addEventListener(ev, poke));
-video.addEventListener("pause", () => stage.classList.add("paused")); video.addEventListener("play", () => stage.classList.remove("paused"));
-const fmt = t => { t = Math.max(0, Math.round(t)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0"); };
-function isLive(){
-  if (hls){ const d = hls.levels?.[hls.currentLevel >= 0 ? hls.currentLevel : hls.loadLevel]?.details; if (d) return !!d.live; }
-  return !isFinite(video.duration);
-}
-function liveInfo(){
-  const s = video.seekable; if (!s.length) return null;
-  const end = s.end(s.length - 1); let edge = hls?.liveSyncPosition; if (!edge || edge > end) edge = end;
-  return {start: s.start(0), edge, behind: Math.max(0, edge - video.currentTime)};
-}
-function updateBar(){
-  if (!current) return;
-  $("#pp").innerHTML = ico(video.paused ? "play" : "pause", 22);
-  const lv = $("#lv"); let behind = 0, live = isLive();
-  if (live){
-    const i = liveInfo(); if (!i) return;
-    seek.disabled = i.edge - i.start < 6; seek.min = i.start; seek.max = i.edge;
-    if (!dragging) seek.value = Math.min(video.currentTime, i.edge);
-    behind = i.behind > 6 ? i.behind : 0;
-    if (!behind && !dragging) seek.value = i.edge;   // while LIVE, the dot sits at the very end
-    lv.className = "lv" + (behind ? "" : " on"); lv.textContent = behind ? "−" + fmt(behind) : "LIVE";
-  } else if (isFinite(video.duration) && video.duration > 0){
-    seek.disabled = false; seek.min = 0; seek.max = video.duration; if (!dragging) seek.value = video.currentTime;
-    lv.className = "lv on"; lv.style.cursor = "default"; lv.textContent = `${fmt(video.currentTime)} / ${fmt(video.duration)}`;
-  }
-  seek.classList.toggle("behind", !live || !!behind);   // red only while truly live
-  const span = seek.max - seek.min; seek.style.setProperty("--p", (span > 0 ? (seek.value - seek.min) / span * 100 : 100) + "%");
-}
-seek.addEventListener("pointerdown", () => { dragging = true; });
-["pointerup", "change", "blur"].forEach(ev => seek.addEventListener(ev, () => { dragging = false; }));
-seek.addEventListener("input", () => { video.currentTime = Math.min(+seek.value, +seek.max); updateBar(); });
-$("#lv").onclick = () => { const i = isLive() && liveInfo(); if (i && i.behind > 6){ video.currentTime = i.edge; video.play().catch(() => {}); } };
-function jump(sec){
-  const i = isLive() && liveInfo(), lo = i ? i.start : 0, hi = i ? i.edge : (video.duration || Infinity);
-  video.currentTime = Math.min(hi, Math.max(lo, video.currentTime + sec));
-}
-const togglePlay = () => video.paused ? video.play().catch(() => {}) : video.pause();
-$("#pp").onclick = togglePlay;
-$("#mute").onclick = () => { video.muted = !video.muted; };
-$("#vol").oninput = e => { video.volume = +e.target.value; video.muted = false; };
-video.addEventListener("volumechange", () => { $("#mute").innerHTML = ico(video.muted || !video.volume ? "muted" : "vol"); $("#vol").value = video.muted ? 0 : video.volume; store.set("dk:vol", {v: video.volume, m: video.muted}); });
-$("#mute").innerHTML = ico("vol");
-{ const sv = store.get("dk:vol", null); if (sv){ video.volume = sv.v; video.muted = !!sv.m; } }
-let hudT;
-function hud(t){ const h = $("#hud"); h.textContent = t; h.classList.add("on"); clearTimeout(hudT); hudT = setTimeout(() => h.classList.remove("on"), 900); }
-function setVol(v){ v = Math.min(1, Math.max(0, v)); video.volume = v; video.muted = false; hud(`Volume ${Math.round(v * 100)}%`); }
-if (document.pictureInPictureEnabled) $("#pip").hidden = false;
-$("#pip").onclick = () => document.pictureInPictureElement ? document.exitPictureInPicture() : video.requestPictureInPicture().catch(() => {});
-$("#rl").onclick = () => { if (!current) return; const b = $("#rl"); b.classList.add("spinning"); setTimeout(() => b.classList.remove("spinning"), 900); start(current, current.via); };
-
-/* ===== Fullscreen, landscape and touch gestures (YouTube style) ===== */
-const isFs = () => !!document.fullscreenElement || stage.classList.contains("pfs");
-async function enterFs(){
-  if (stage.requestFullscreen){
-    try{ await stage.requestFullscreen(); try{ await screen.orientation.lock("landscape"); }catch{} }
-    catch{ stage.classList.add("pfs"); }
-  } else stage.classList.add("pfs");   // iPhone: keeps our own controls and gestures
-}
-function exitFs(){
-  if (document.fullscreenElement){ try{ screen.orientation.unlock(); }catch{} document.exitFullscreen(); }
-  stage.classList.remove("pfs");
-}
-const fullscreen = () => isFs() ? exitFs() : enterFs();
-$("#fs").onclick = fullscreen;
-document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement){ try{ screen.orientation.unlock(); }catch{} } });
-// Turning the phone sideways opens the player full screen; turning back closes it
-const landscape = matchMedia("(orientation:landscape) and (max-height:500px)");
-landscape.addEventListener("change", e => { if (e.matches && current && !isFs()) enterFs(); else if (!e.matches && isFs()) exitFs(); });
-
-let lastType = "mouse", tStart = null, lastTap = {t:0, x:0}, pinch0 = 0, pinchNow = 0;
-const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-const flash = el => { el.classList.remove("show"); void el.offsetWidth; el.classList.add("show"); };
-stage.addEventListener("pointerdown", e => { lastType = e.pointerType; });
-video.addEventListener("click", () => { if (lastType === "mouse") togglePlay(); else poke(); });
-video.addEventListener("dblclick", () => { if (lastType === "mouse") fullscreen(); });
-const onControls = e => e.target.closest(".ctl,.menu,.ov button,.tb");
-stage.addEventListener("touchstart", e => {
-  if (onControls(e)){ tStart = null; return; }
-  if (e.touches.length === 2){ pinch0 = pinchNow = dist(e.touches); tStart = null; return; }
-  const t = e.touches[0]; tStart = {x:t.clientX, y:t.clientY, t:Date.now()};
-}, {passive:true});
-stage.addEventListener("touchmove", e => { if (pinch0 && e.touches.length === 2) pinchNow = dist(e.touches); }, {passive:true});
-stage.addEventListener("touchend", e => {
-  if (pinch0){                                   // pinch out = fill screen, pinch in = fit
-    if (e.touches.length < 2){ const r = pinchNow / pinch0; if (r > 1.2) stage.classList.add("cover"); else if (r < .85) stage.classList.remove("cover"); pinch0 = 0; }
-    return;
-  }
-  if (!tStart) return;
-  const t = e.changedTouches[0], dx = t.clientX - tStart.x, dy = t.clientY - tStart.y, dt = Date.now() - tStart.t; tStart = null;
-  if (Math.abs(dy) > 60 && Math.abs(dy) > 1.5 * Math.abs(dx) && dt < 700){   // swipe up = fullscreen, swipe down = exit
-    if (dy < 0 && !isFs()) enterFs(); else if (dy > 0 && isFs()) exitFs();
-    return;
-  }
-  if (Math.hypot(dx, dy) > 12 || dt > 300) return;
-  const now = Date.now();
-  if (now - lastTap.t < 320 && Math.abs(t.clientX - lastTap.x) < 70){      // double tap: left/right = 10 sec, middle = play/pause
-    const rect = stage.getBoundingClientRect(), p = (t.clientX - rect.left) / rect.width;
-    if (p < .35){ jump(-10); flash($("#tapL")); } else if (p > .65){ jump(10); flash($("#tapR")); } else togglePlay();
-    lastTap.t = 0;
-  } else { lastTap = {t:now, x:t.clientX}; poke(); }
-}, {passive:true});
-
-/* ===== Playback ===== */
-function teardown(){
-  clearTimeout(timer); menu.hidden = true; qbtn.hidden = true;
-  if (hls){ hls.destroy(); hls = null; }
-  video.pause(); video.removeAttribute("src"); video.load();
-}
-function showInfo(c){
-  $("#title").textContent = $("#tbTitle").textContent = c.name; stage.classList.add("has");
-  const sub = $("#sub"); sub.replaceChildren();
-  const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "LIVE";
-  const co = document.createElement("span"); co.textContent = `${c.country.flag} ${c.country.name}`;
-  const ca = document.createElement("span"); ca.textContent = c.cats.join(", ");
-  sub.append(tag, co, ca);
-  $("#nowAv").replaceChildren(avatar(c, true));
-  $("#prev").disabled = $("#next").disabled = $("#fav").disabled = false;
-  syncFav(); showEPG(); loadEPG(c.country.code).then(showEPG); document.title = `${c.name}: Zenix Telemetry`;
-}
-const HLS_CFG = {
-  liveDurationInfinity:true, backBufferLength:1800, maxBufferLength:40, maxMaxBufferLength:90, maxBufferSize:60e6,
-  liveSyncDurationCount:4, liveMaxLatencyDurationCount:14,
-  startLevel:0, capLevelToPlayerSize:true, abrEwmaDefaultEstimate:400000, abrBandWidthFactor:.75, abrBandWidthUpFactor:.55,
-  manifestLoadingTimeOut:20000, manifestLoadingMaxRetry:4, levelLoadingTimeOut:20000, levelLoadingMaxRetry:5,
-  fragLoadingTimeOut:30000, fragLoadingMaxRetry:6, fragLoadingRetryDelay:1000
-};
-let wd = {t:-1, at:0, tries:0};
-function start(c, viaProxy = false, keepTries = false){
-  if (c !== current){
-    current?.el?.removeAttribute("aria-selected"); current = c; c.el?.setAttribute("aria-selected", "true");
-    recent = [c.url, ...recent.filter(u => u !== c.url)].slice(0, 12); store.set("dk:recent", recent); showInfo(c);
-  }
-  const id = ++runId; recovered = false; teardown();
-  wd = {t:-1, at:Date.now(), tries: keepTries ? wd.tries : 0};
-  const insecure = location.protocol === "https:" && c.url.startsWith("http:");
-  viaProxy = !!PROXY && (viaProxy || viaSet.has(c.url) || insecure); c.via = viaProxy;
-  if (insecure && !PROXY) return fail(c, "This channel uses an insecure (HTTP) stream, and browsers block those on secure sites.");
-  const src = viaProxy ? `${PROXY}/proxy?url=${encodeURIComponent(c.url)}` : c.url;
-  overlay({spinner:true, title: viaProxy ? "Trying another route…" : "Tuning in…", text:c.name});
-  const giveUp = () => { if (id !== runId) return; if (!viaProxy && PROXY) start(c, true, true); else fail(c, "This channel isn't responding right now. It may be offline, or blocked in your region."); };
-  timer = setTimeout(giveUp, 30000);
-  video.onplaying = () => {
-    if (id !== runId) return;
-    clearTimeout(timer); hideOverlay(); poke(); c.deadAt = 0; paintRow(c);
-    if (viaProxy && !viaSet.has(c.url)){ viaSet.add(c.url); store.set("dk:via", [...viaSet].slice(-200)); }
-  };
-  if (window.Hls && Hls.isSupported()){
-    hls = new Hls(HLS_CFG); hls.loadSource(src); hls.attachMedia(video);
-    hls.on(Hls.Events.MANIFEST_PARSED, () => { buildMenu(); video.play().catch(() => {}); });
-    hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, buildMenu); hls.on(Hls.Events.LEVEL_SWITCHED, buildMenu);
-    hls.on(Hls.Events.ERROR, (_, d) => {
-      if (!d.fatal || id !== runId) return;
-      if (d.type === Hls.ErrorTypes.MEDIA_ERROR && !recovered){ recovered = true; hls.recoverMediaError(); return; }
-      giveUp();
-    });
-  } else if (video.canPlayType("application/vnd.apple.mpegurl")){
-    video.src = src; video.play().catch(() => {}); video.onerror = giveUp;
-  } else fail(c, "This browser can't play HLS streams. Try Chrome, Edge, Firefox or Safari.");
-}
-function fail(c, text){
-  if (c !== current) return;
-  clearTimeout(timer); c.deadAt = Date.now(); paintRow(c);
-  overlay({title:"This channel isn't playing", text, actions:[["Try again", () => start(c)], ["Next channel", () => step(1), true]]});
-}
-video.addEventListener("waiting", () => { if (current && ov.hidden) overlay({spinner:true, clear:true}); });
-video.addEventListener("playing", () => { if (ov.classList.contains("clear")) hideOverlay(); });
-
-/* Watchdog: some streams freeze (the playlist stops updating). They replay the old buffered part and then
-   stop while still looking "live". If the picture stops moving we recover, retry another route, then give up. */
-function watchdog(){
-  if (!current || video.paused || video.seeking || video.readyState === 0 || (!ov.hidden && !ov.classList.contains("clear") ) ) { wd.t = video.currentTime; wd.at = Date.now(); return; }
-  if (Math.abs(video.currentTime - wd.t) > 0.05){ wd.t = video.currentTime; wd.at = Date.now(); return; }
-  const stuck = Date.now() - wd.at;
-  if (stuck > 8000 && stuck < 8700){ const i = isLive() && liveInfo(); if (i && i.behind > 3) video.currentTime = i.edge; hls?.startLoad(); }
-  else if (stuck > 22000){
-    wd.at = Date.now();
-    if (wd.tries < 2){ wd.tries++; start(current, wd.tries > 1 || !!current.via, true); }
-    else fail(current, "This channel stopped sending video. Its stream looks frozen or offline.");
-  }
-}
-setInterval(() => { updateBar(); watchdog(); }, 500);
-
-function step(dir){
-  if (!filtered.length) return;
-  let i = filtered.indexOf(current);
-  for (let k = 0; k < filtered.length; k++){
-    i = (i + dir + filtered.length) % filtered.length;
-    if (!isDead(filtered[i]) || k === filtered.length - 1){ reveal(filtered[i]); return start(filtered[i]); }
-  }
-}
-
-/* ===== Setup ===== */
-function skeleton(){ list.innerHTML = Array.from({length:8}, () => '<li class="sk"><i></i><div><i style="width:60%"></i><i style="width:35%"></i></div></li>').join(""); }
-async function getPlaylist(force){
-  const c = await idb.get("pl");
-  if (!force && c && Date.now() - c.t < PLAYLIST_TTL) return c.text;
-  try{ const r = await fetch(PLAYLIST); if (!r.ok) throw 0; const text = await r.text(); idb.set("pl", {t:Date.now(), text}); return text; }
-  catch(e){ if (c && !force) return c.text; throw e; }
-}
-function ingest(text){
-  const prev = current?.url;
-  channels = parse(text); byUrl = new Map(channels.map(c => [c.url, c]));
-  const m = new Map();
-  for (const c of channels){ const e = m.get(c.country.code) || {...c.country, n:0}; e.n++; m.set(c.country.code, e); }
-  cos = [...m.values()].sort((a, b) => a.code === "??" ? 1 : b.code === "??" ? -1 : a.name.localeCompare(b.name));
-  if (prev && byUrl.has(prev)) current = byUrl.get(prev);
-  return m;
-}
-let toastT;
-function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2800); }
-async function refreshList(){
-  const b = $("#rfl"); if (b.classList.contains("spinning")) return; b.classList.add("spinning");
-  try{
-    const m = ingest(await getPlaylist(true)); if (F.co && !m.has(F.co)) F.co = "";
-    favLabel(); applyFilters(); toast(`Channel list updated: ${channels.length.toLocaleString()} channels`);
-  }catch{ toast("Couldn't refresh. Check your connection."); }
-  b.classList.remove("spinning");
-}
-$("#rfl").onclick = refreshList;
-async function init(){
-  skeleton(); overlay({logo:true, spinner:true, title:"Loading channels…"});
-  try{
-    const m = ingest(await getPlaylist());
-    if (store.get("dk:f", null) === null){ try{ const r = new Intl.Locale(navigator.language).region; if (r && m.has(r)) F.co = r; }catch{} }
-    if (F.co && !m.has(F.co)) F.co = "";
-    favLabel(); applyFilters(); idle();
-  }catch{
-    list.innerHTML = ""; note("<b>Couldn't load the channel list</b>Check your internet connection and try again.", ["Try again", init]);
-    overlay({title:"Couldn't load channels", text:"Check your internet connection, then try again.", actions:[["Try again", init, true]]});
-  }
-}
-function setTab(t){ tab = t; document.querySelectorAll(".tabs button,.bnav button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === t)); applyFilters(); }
-document.querySelectorAll(".tabs button,.bnav button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
-let deb; $("#q").addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => { if (tab !== "all" && $("#q").value) {} applyFilters(); }, 180); });
-$("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
-$("#cats").addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)){ e.currentTarget.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false});
-const topbar = $("#top"), mobileQ = matchMedia("(max-width:900px)");
-$("#sopen").onclick = () => { topbar.classList.add("searching"); $("#q").focus(); };
-$("#sback").onclick = () => { const q = $("#q"); q.value = ""; q.dispatchEvent(new Event("input")); q.blur(); topbar.classList.remove("searching"); };
-$("#q").addEventListener("blur", () => setTimeout(() => { if (mobileQ.matches && !$("#q").value && document.activeElement !== $("#q")) topbar.classList.remove("searching"); }, 180));
-$("#fav").onclick = () => current && toggleFav(current);
-
-document.addEventListener("keydown", e => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const tag = e.target.tagName;
-  if (e.key === "Escape"){ if (tag === "INPUT") e.target.blur(); else if (stage.classList.contains("pfs")) exitFs(); return; }
-  if (/INPUT|SELECT|TEXTAREA/.test(tag) || document.querySelector("dialog[open]")) return;
-  if (tag === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
-  const k = e.key.toLowerCase();
-  if (k === "/"){ e.preventDefault(); $("#q").focus(); }
-  else if (k === " " && current){ e.preventDefault(); togglePlay(); }
-  else if ((e.key === "ArrowLeft" || k === "j") && current){ e.preventDefault(); jump(-10); hud("−10s"); }
-  else if ((e.key === "ArrowRight" || k === "l") && current){ e.preventDefault(); jump(10); hud("+10s"); }
-  else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && !e.target.closest("#list")){ e.preventDefault(); setVol(video.volume + (e.key === "ArrowUp" ? .05 : -.05)); }
-  else if (k === "i" && document.pictureInPictureEnabled) $("#pip").click();
-  else if (k === "n") step(1); else if (k === "p") step(-1);
-  else if (k === "f") fullscreen(); else if (k === "m") video.muted = !video.muted;
-  else if (k === "s" && current) toggleFav(current);
-});
-
-init();
-</script>
+<noscript><p class="noscript">Zenix Telemetry needs JavaScript to play live TV. Please enable JavaScript and reload this page.</p></noscript>
 </body>
 </html>
