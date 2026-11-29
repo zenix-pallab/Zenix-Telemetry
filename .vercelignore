@@ -1,0 +1,5 @@
+# Files that live in the GitHub repository but do not need to be served on the website
+worker/
+README.md
+LICENSE
+.github/
