@@ -1,6 +1,6 @@
 {
   "name": "Zenix Telemetry",
-  "short_name": "Zenix",
+  "short_name": "Zenix Telemetry",
   "description": "A fast, free live TV player. Search public channels by country and category, rewind live TV and see what's on now.",
   "id": "./",
   "start_url": "./",
