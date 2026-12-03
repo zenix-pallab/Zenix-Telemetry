@@ -33,25 +33,25 @@
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Mrs+Saint+Delafield&display=swap">
 
 <!-- Styles (order matters) -->
-<link rel="stylesheet" href="assets/css/base.css?v=2.0.0">
-<link rel="stylesheet" href="assets/css/layout.css?v=2.0.0">
-<link rel="stylesheet" href="assets/css/player.css?v=2.0.0">
-<link rel="stylesheet" href="assets/css/components.css?v=2.0.0">
-<link rel="stylesheet" href="assets/css/responsive.css?v=2.0.0">
+<link rel="stylesheet" href="assets/css/base.css?v=2.1.0">
+<link rel="stylesheet" href="assets/css/layout.css?v=2.1.0">
+<link rel="stylesheet" href="assets/css/player.css?v=2.1.0">
+<link rel="stylesheet" href="assets/css/components.css?v=2.1.0">
+<link rel="stylesheet" href="assets/css/responsive.css?v=2.1.0">
 
 <!-- Scripts (order matters; all deferred) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
-<script src="assets/js/config.js?v=2.0.0" defer></script>
-<script src="assets/js/utils.js?v=2.0.0" defer></script>
-<script src="assets/js/playlist.js?v=2.0.0" defer></script>
-<script src="assets/js/guide.js?v=2.0.0" defer></script>
-<script src="assets/js/player.js?v=2.0.0" defer></script>
-<script src="assets/js/ui.js?v=2.0.0" defer></script>
-<script src="assets/js/about.js?v=2.0.0" defer></script>
-<script src="assets/js/main.js?v=2.0.0" defer></script>
+<script src="assets/js/config.js?v=2.1.0" defer></script>
+<script src="assets/js/utils.js?v=2.1.0" defer></script>
+<script src="assets/js/playlist.js?v=2.1.0" defer></script>
+<script src="assets/js/guide.js?v=2.1.0" defer></script>
+<script src="assets/js/player.js?v=2.1.0" defer></script>
+<script src="assets/js/ui.js?v=2.1.0" defer></script>
+<script src="assets/js/about.js?v=2.1.0" defer></script>
+<script src="assets/js/main.js?v=2.1.0" defer></script>
 </head>
 <body>
 <a class="skip" href="#list">Skip to channels</a>
@@ -69,9 +69,20 @@
 
   <div class="top-r">
     <button class="ib ghost sbtn" id="sopen" type="button" aria-label="Search channels" data-ico="search"></button>
-    <button class="ib ghost abtn" id="aboutTop" type="button" aria-label="About, developer, terms and privacy" aria-haspopup="dialog" data-ico="info"></button>
+    <button class="ib ghost mbtn" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="appMenu" data-ico="more"></button>
   </div>
 </header>
+
+<!-- Menu (three dots) -->
+<div class="appmenu" id="appMenu" role="menu" aria-label="Menu" hidden>
+  <button type="button" role="menuitem" id="miShare"><i data-ico="share"></i>Share Zenix Telemetry</button>
+  <button type="button" role="menuitem" id="miInstall"><i data-ico="download"></i>Install app</button>
+  <button type="button" role="menuitem" id="miApp"><i data-ico="info"></i>App info</button>
+  <button type="button" role="menuitem" id="miDev"><i data-ico="user"></i>Developer info</button>
+  <hr>
+  <a role="menuitem" href="privacy.html" target="_blank" rel="noopener"><i data-ico="shield"></i>Privacy Policy</a>
+  <a role="menuitem" href="terms.html" target="_blank" rel="noopener"><i data-ico="file"></i>Terms of Use</a>
+</div>
 
 <div class="app">
 <main id="main">
@@ -168,34 +179,54 @@
   <div id="cl"></div>
 </dialog>
 
-<!-- About / developer -->
+<!-- Developer info -->
 <dialog class="sheet" id="dA" aria-labelledby="aT">
   <button class="ib sheet-x" id="aX" type="button" aria-label="Close" data-ico="x"></button>
   <div class="dev">
     <figure class="dev-hero">
-      <img src="assets/img/developer.jpg" width="960" height="720" alt="Pallab Ghosh, developer of Zenix Telemetry" loading="lazy" decoding="async">
-      <figcaption>
-        <span class="k2">Developer of Zenix Telemetry</span>
-        <h2 id="aT">Pallab Ghosh</h2>
-      </figcaption>
+      <div class="dev-card">
+        <img src="assets/img/developer.jpg" width="960" height="720" alt="Pallab Ghosh, developer of Zenix Telemetry" loading="lazy" decoding="async">
+        <figcaption>
+          <span class="k2">Developer of Zenix Telemetry</span>
+          <h2 class="sig" id="aT">Pallab Ghosh</h2>
+        </figcaption>
+      </div>
     </figure>
 
+    <p class="dev-desc">Zenix Telemetry brings live TV from around the world into one fast, simple player. Free, private and built for every screen.</p>
+
     <div class="dev-links">
+      <a class="dl" href="https://zenix-pallab.netlify.app/" target="_blank" rel="noopener noreferrer me"><i data-ico="globe"></i><span><b>Portfolio</b><small>zenix-pallab.netlify.app</small></span></a>
       <a class="dl" href="https://github.com/zenix-pallab" target="_blank" rel="noopener noreferrer me"><i data-ico="github"></i><span><b>GitHub</b><small>@zenix-pallab</small></span></a>
       <a class="dl" href="https://www.instagram.com/zenix_pallab" target="_blank" rel="noopener noreferrer me"><i data-ico="instagram"></i><span><b>Instagram</b><small>@zenix_pallab</small></span></a>
       <a class="dl" href="https://x.com/zenix_pallab" target="_blank" rel="noopener noreferrer me"><i data-ico="xlogo"></i><span><b>X (Twitter)</b><small>@zenix_pallab</small></span></a>
-      <a class="dl" href="https://zenix-pallab.netlify.app/" target="_blank" rel="noopener noreferrer me"><i data-ico="globe"></i><span><b>Portfolio</b><small>zenix-pallab.netlify.app</small></span></a>
-      <a class="dl" href="https://linktr.ee/zenix_pallab" target="_blank" rel="noopener noreferrer me"><i data-ico="link"></i><span><b>Linktree</b><small>/zenix_pallab</small></span></a>
       <a class="dl" href="https://www.facebook.com/share/18Mc2tV4Ag/" target="_blank" rel="noopener noreferrer me"><i data-ico="facebook"></i><span><b>Facebook</b><small>Pallab Ghosh</small></span></a>
+      <a class="dl" href="https://linktr.ee/zenix_pallab" target="_blank" rel="noopener noreferrer me"><i data-ico="link"></i><span><b>Linktree</b><small>/zenix_pallab</small></span></a>
     </div>
 
     <a class="btn pri dev-mail" href="mailto:zenix.pallab@gmail.com?subject=Zenix%20Telemetry"><i data-ico="mail" data-s="18"></i>Email me</a>
-    <a class="dev-src" href="https://github.com/zenix-pallab/Zenix-Telemetry" target="_blank" rel="noopener noreferrer"><i data-ico="github" data-s="16"></i>View the source code on GitHub</a>
-
-    <p class="dev-note">Found a bug or have an idea? Email me or send a message on Instagram.</p>
-    <nav class="dev-legal" aria-label="Legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></nav>
-    <p class="ver">Zenix Telemetry v2.0.0</p>
+    <p class="dev-note">Found a bug or have an idea? Email me or send a message on Instagram.<br><span class="ver">Zenix Telemetry v<span class="verNum"></span></span></p>
   </div>
+</dialog>
+
+<!-- App info -->
+<dialog class="sheet" id="dI" aria-labelledby="iT">
+  <button class="ib sheet-x" id="iX" type="button" aria-label="Close" data-ico="x"></button>
+  <div class="info-top">
+    <div class="info-logo" id="infoLogo"></div>
+    <h2 id="iT">Zenix Telemetry</h2>
+    <p class="info-ver">Version <span class="verNum"></span></p>
+  </div>
+  <p class="info-text">A fast, free live TV player. Search public channels by country and category, rewind live TV and see what's on now.</p>
+  <div class="irows">
+    <div class="irow"><b>Channels</b><span id="infoCount">Loading…</span></div>
+    <div class="irow"><b>Channel list</b><span>iptv-org (public)</span></div>
+    <div class="irow"><b>Player</b><span>hls.js</span></div>
+    <div class="irow"><b>Program guide</b><span>Community guide (epgshare01)</span></div>
+    <div class="irow"><b>Source code</b><a href="https://github.com/zenix-pallab/Zenix-Telemetry" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    <div class="irow"><b>License</b><span>MIT</span></div>
+  </div>
+  <p class="gnote">Zenix Telemetry does not host or store any video. Streams belong to their owners and are delivered by third parties.</p>
 </dialog>
 
 <noscript><p class="noscript">Zenix Telemetry needs JavaScript to play live TV. Please enable JavaScript and reload this page.</p></noscript>
