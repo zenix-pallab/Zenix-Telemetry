@@ -26,6 +26,7 @@ Search thousands of public channels by country and category, rewind live TV, and
 - **Frozen-stream detection.** If a channel stops sending video while still looking live, the player recovers, retries, and then tells you honestly.
 - **Made for touch.** Swipe up for full screen, double-tap the sides to skip 10 seconds, pinch to fill the screen, turn the phone sideways to go full screen, drag sheets down to close.
 - **Made for desktop.** Keyboard shortcuts, mouse wheel on the category row, hover effects, volume that is remembered, large-screen layout.
+- **Menu.** The three-dot menu has Share, Install app, App info, Developer info, Privacy Policy and Terms of Use.
 - **Private by design.** No accounts, no analytics, no ads, no cookies. Read the [Privacy Policy](privacy.html).
 
 ## How it works
@@ -45,36 +46,50 @@ The site is plain HTML, CSS and JavaScript. There is no framework and no build s
 
 ```
 Zenix-Telemetry/
-├── index.html              The app
-├── terms.html              Terms & Conditions
-├── privacy.html            Privacy Policy
-├── 404.html                Page not found
-├── site.webmanifest        "Add to Home screen" settings
-├── favicon.ico
-├── vercel.json             Headers and caching for Vercel
-├── .vercelignore           Files not published to the website
-├── robots.txt, sitemap.xml
 ├── assets/
 │   ├── css/
-│   │   ├── base.css        Colours, reset, shared parts, animations
-│   │   ├── layout.css      Header, page grid, footer
-│   │   ├── player.css      Video, controls, menu, gestures
-│   │   ├── components.css  Cards, lists, dialogs, developer card
-│   │   ├── responsive.css  Phones, tablets, large screens
-│   │   └── legal.css       Terms and Privacy pages
-│   ├── js/                 Plain scripts, loaded in this order:
-│   │   ├── config.js       Settings
-│   │   ├── utils.js        Helpers, icons, storage, dialogs
-│   │   ├── playlist.js     Download, cache and parse the channel list
-│   │   ├── guide.js        Program guide
-│   │   ├── player.js       Playback, timeline, gestures
-│   │   ├── ui.js           List, search, filters, favorites
-│   │   ├── about.js        Developer card
-│   │   └── main.js         Start-up and keyboard shortcuts
-│   └── img/                Developer photo, logo, share image, icons
-└── worker/
-    ├── worker.js           Cloudflare Worker (guide + backup route)
-    └── README.md           Worker setup
+│   │   ├── base.css                        Colours, reset, shared parts, animations
+│   │   ├── components.css                  Cards, list, dialogs, developer card, menu
+│   │   ├── layout.css                      Header, page grid, footer
+│   │   ├── legal.css                       Terms and Privacy pages
+│   │   ├── player.css                      Video, controls, menu, gestures
+│   │   └── responsive.css                  Phones, tablets, large screens
+│   ├── img/
+│   │   ├── icons/
+│   │   │   ├── apple-touch-icon.png        iPhone home screen icon
+│   │   │   ├── favicon-32.png              Tab icon 32 px
+│   │   │   ├── favicon.svg                 Tab icon (vector)
+│   │   │   ├── icon-192.png                App icon 192 px
+│   │   │   ├── icon-512.png                App icon 512 px
+│   │   │   └── icon-maskable-512.png       Round-mask app icon
+│   │   ├── developer.jpg                   Developer photo
+│   │   ├── logo.svg                        Logo (standalone)
+│   │   └── og-image.png                    Link preview image (1200x630)
+│   └── js/
+│       ├── about.js                        Three-dot menu, developer card, app info
+│       ├── config.js                       Settings and version
+│       ├── guide.js                        Program guide
+│       ├── main.js                         Start-up and keyboard shortcuts
+│       ├── player.js                       Playback, timeline, gestures
+│       ├── playlist.js                     Download, cache and parse the channel list
+│       ├── ui.js                           List, search, filters, favorites
+│       └── utils.js                        Helpers, icons, storage, dialogs
+├── worker/
+│   ├── README.md                           This file
+│   └── worker.js                           Cloudflare Worker (guide + backup route)
+├── .gitignore                              Files Git should ignore
+├── .vercelignore                           Files not published to the website
+├── 404.html                                Page not found
+├── favicon.ico                             Browser tab icon (16, 32, 48 px)
+├── index.html                              The app
+├── LICENSE                                 MIT License (code only)
+├── privacy.html                            Privacy Policy
+├── README.md                               This file
+├── robots.txt                              Search engine rules
+├── site.webmanifest                        "Add to Home screen" settings
+├── sitemap.xml                             Page list for search engines
+├── terms.html                              Terms & Conditions
+└── vercel.json                             Headers and caching for Vercel
 ```
 
 ## Getting started
@@ -106,7 +121,7 @@ Everything you may want to change is in [`assets/js/config.js`](assets/js/config
 | `CAT_NAME`, `CAT_ORDER` | Category display names and order |
 | `HLS_CFG` | hls.js tuning for slow connections and live rewind |
 
-> When you change a CSS or JS file, bump the `?v=2.0.0` number on its `<link>`/`<script>` tag in the HTML. The files are cached for a year, and the number tells browsers to fetch the new copy.
+> When you change a CSS or JS file, bump the `?v=2.1.0` number on its `<link>`/`<script>` tag in the HTML. The files are cached for a year, and the number tells browsers to fetch the new copy.
 
 ## Deploy
 
@@ -176,6 +191,18 @@ No accounts, no analytics, no ads, no cookies. Favorites, history and settings s
 ## Contributing
 
 Bug reports and ideas are welcome. Open an [issue](https://github.com/zenix-pallab/Zenix-Telemetry/issues) or email the address above. If you send a pull request, please keep the project dependency-free (plain HTML, CSS and JavaScript) and test on a phone-sized screen as well as a desktop one.
+
+## Changelog
+
+**2.1.0**
+- Three-dot menu: Share, Install app, App info, Developer info, Privacy Policy, Terms of Use
+- New Developer card (signature-style name, fits the screen without scrolling) and a new App info sheet
+- Terms and Privacy pages: no section buttons, centred footer
+- Updated icons (favicon, app icons, share image) and web app manifest
+
+**2.0.0**
+- Rebuilt as a standard project: separate HTML, CSS and JavaScript files
+- Search across all countries, smoother animations, program guide with details sheet, live rewind
 
 ## License
 
