@@ -72,33 +72,65 @@ dialog h2{margin:0;font-size:1.1rem}
 .ci em{font-style:normal;color:var(--mute);font-weight:400}
 .sep{padding:10px 10px 4px;font-size:.72rem;font-weight:600;color:var(--mute);border-top:1px solid var(--line);margin-top:6px}
 
-/* ---------- Developer card ---------- */
-#dA{width:min(460px,calc(100% - 24px));padding:0;overflow:hidden}
-.sheet-x{position:absolute;top:12px;right:12px;z-index:4;width:40px;height:40px;background:rgba(0,0,0,.55);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.dev{display:flex;flex-direction:column;gap:16px;overflow-y:auto;padding-bottom:20px}
-.dev-hero{position:relative;margin:0;aspect-ratio:4/3;background:#222;flex:none}
-.dev-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
-.dev-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--panel) 2%,rgba(24,24,24,.72) 22%,transparent 58%)}
-.dev-hero figcaption{position:absolute;z-index:1;left:20px;right:20px;bottom:14px}
-.dev-hero .k2{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:.7rem}
-.dev-hero h2{margin:4px 0 0;font-size:clamp(1.8rem,7vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.dev-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
-.dl{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--raised);color:var(--ink);text-decoration:none;min-width:0;animation:fadeUp .5s var(--ease) backwards;transition:background-color .2s var(--ease),transform .25s var(--ease)}
+/* ---------- Three-dot menu ---------- */
+.appmenu{position:fixed;z-index:70;top:calc(var(--hdr) - 2px);right:12px;width:min(290px,calc(100% - 24px));padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.6);transform-origin:top right;animation:pop .22s var(--ease)}
+.appmenu.closing{animation:popOut .16s var(--ease) forwards}
+.appmenu>*{animation:fadeUp .32s var(--ease) backwards}
+.appmenu>:nth-child(2){animation-delay:.04s}.appmenu>:nth-child(3){animation-delay:.08s}.appmenu>:nth-child(4){animation-delay:.12s}.appmenu>:nth-child(6){animation-delay:.16s}.appmenu>:nth-child(7){animation-delay:.2s}
+.appmenu button,.appmenu a{display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;border:0;border-radius:12px;background:none;color:var(--ink);font-size:.95rem;font-weight:600;text-align:left;text-decoration:none}
+.appmenu i{display:grid;place-items:center;color:var(--mute);flex:none;transition:color .2s var(--ease)}
+.appmenu hr{border:0;height:1px;margin:6px 8px;background:var(--line)}
+.appmenu button:focus-visible,.appmenu a:focus-visible{outline-offset:-2px}
+@media(hover:hover){.appmenu button:hover,.appmenu a:hover{background:var(--raised)}.appmenu button:hover i,.appmenu a:hover i{color:var(--accent)}}
+
+/* ---------- Developer card (fits the screen, never scrolls) ---------- */
+#dA{width:min(440px,calc(100% - 24px));padding:0;overflow:hidden;max-height:calc(100dvh - 24px);border:1px solid rgba(30,215,96,.25);box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(30,215,96,.08)}
+.sheet-x{position:absolute;top:20px;right:20px;z-index:4;width:40px;height:40px;background:rgba(0,0,0,.55);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dev{display:flex;flex-direction:column;gap:12px;padding-bottom:16px}
+.dev-hero{margin:0;padding:12px 12px 0}
+.dev-card{position:relative;height:clamp(150px,36dvh,330px);border-radius:20px;overflow:hidden;background:#222;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.dev-card img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;animation:vidIn 1s var(--ease)}
+.dev-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.92) 0%,rgba(10,10,10,.5) 34%,transparent 64%)}
+.dev-card figcaption{position:absolute;z-index:1;left:20px;right:20px;bottom:14px}
+.dev-card .k2{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:.66rem;font-weight:800}
+.sig{margin:0;font-family:"Mrs Saint Delafield","Brush Script MT",cursive;font-weight:400;font-size:clamp(3.2rem,15vw,4.4rem);line-height:.95;letter-spacing:.01em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6);transform:rotate(-3deg);transform-origin:left bottom}
+.sig::after{content:"";display:block;width:0;height:2px;margin-top:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),transparent);animation:draw .9s .35s var(--ease) forwards}
+.dev-desc{margin:0;padding:0 20px;color:var(--mute);font-size:.88rem;line-height:1.5}
+.dev-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
+.dl{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);color:var(--ink);text-decoration:none;animation:fadeUp .5s var(--ease) backwards;transition:background-color .2s var(--ease),transform .25s var(--ease)}
 .dl:nth-child(1){animation-delay:.12s}.dl:nth-child(2){animation-delay:.17s}.dl:nth-child(3){animation-delay:.22s}
 .dl:nth-child(4){animation-delay:.27s}.dl:nth-child(5){animation-delay:.32s}.dl:nth-child(6){animation-delay:.37s}
-@media(hover:hover){.dl:hover{background:var(--hover);transform:translateY(-2px)}}
+@media(hover:hover){.dl:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}}
 .dl:active{transform:scale(.97)}
-.dl i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);flex:none}
+.dl i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;flex:none;color:#fff;background:rgba(255,255,255,.09)}
+.dl:nth-child(1) i{color:#b9a4ff;background:rgba(167,139,250,.16)}
+.dl:nth-child(3) i{color:#ff8fc2;background:rgba(255,105,180,.15)}
+.dl:nth-child(5) i{color:#6aa8ff;background:rgba(66,133,244,.17)}
+.dl:nth-child(6) i{color:var(--accent);background:rgba(30,215,96,.15)}
 .dl span{min-width:0}
-.dl b{display:block;font-size:.92rem}
-.dl small{display:block;color:var(--mute);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dev-mail{margin:0 16px;padding:15px}
-.dev-src{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:.85rem;text-decoration:none}
-@media(hover:hover){.dev-src:hover{color:#fff;text-decoration:underline}}
-.dev-note,.ver{margin:0;padding:0 16px;text-align:center;color:var(--mute);font-size:.82rem}
-.ver{font-size:.75rem;opacity:.7}
-.dev-legal{display:flex;justify-content:center;gap:20px;font-size:.85rem}
-.dev-legal a{color:var(--ink)}
+.dl b{display:block;font-size:.88rem;line-height:1.2}
+.dl small{display:block;color:var(--mute);font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dev-mail{margin:2px 12px 0;padding:14px}
+.dev-note{margin:0;padding:0 16px;text-align:center;color:var(--mute);font-size:.76rem;line-height:1.5}
+.ver{opacity:.7}
+@media(max-height:700px){.dev-desc{display:none}}
+@media(max-height:600px){.dev-card{height:26dvh}.dev-note{display:none}}
+
+/* ---------- App info ---------- */
+#dI{width:min(420px,calc(100% - 24px));gap:14px;padding:22px 20px}
+.info-top{display:grid;justify-items:center;gap:10px;text-align:center;padding-top:6px}
+.info-logo .logo{height:56px;width:auto;display:block}
+.info-top h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.info-ver{margin:0;padding:3px 14px;border-radius:999px;background:var(--raised);color:var(--mute);font-size:.82rem;font-weight:600}
+.info-text{margin:0;color:#d2d2d2;text-align:center;font-size:.92rem;line-height:1.55}
+.irows{display:grid;border-radius:14px;overflow:hidden;background:var(--raised)}
+.irow{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:.88rem}
+.irow+.irow{border-top:1px solid var(--line)}
+.irow b{color:var(--mute);font-weight:600;white-space:nowrap}
+.irow span,.irow a{color:#fff;text-align:right}
+.irow a{color:var(--accent);text-underline-offset:3px}
+#dI .gnote{text-align:center}
+#dI .sheet-x{top:12px;right:12px}
 
 /* ---------- Channel panel ---------- */
 .head{background:var(--panel);z-index:2}
