@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Zenix Telemetry — developer.css
+   The Developer card (a signed polaroid). Everything here uses its own
+   class names (pc-*) and does not depend on any other stylesheet, so it
+   looks right even if another CSS file is out of date. Loaded last.
+   ========================================================================== */
+
+#dA{width:min(440px,calc(100% - 24px));padding:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;max-height:calc(100dvh - 24px);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.65)}
+#dA::-webkit-scrollbar{display:none}
+#dA .sheet-x{position:absolute;top:14px;right:14px;z-index:6;width:40px;height:40px;background:rgba(0,0,0,.5);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* the card: a blurred glow of the photo behind a signed polaroid */
+.pc{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:26px 16px 16px}
+.pc::before{content:"";position:absolute;inset:-40px;z-index:-2;background:url("../img/developer.jpg") 50% 20%/cover;filter:blur(46px) saturate(1.6) brightness(.6);opacity:.85}
+.pc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(24,24,24,.2) 0%,rgba(24,24,24,.78) 55%,#181818 100%)}
+
+.pc-polaroid{position:relative;width:min(100%,320px);margin:8px auto 2px;padding:12px 12px 0;background:#f6f2ea;border-radius:6px;box-shadow:0 22px 44px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.05);transform:rotate(-2deg);animation:pcDrop .9s cubic-bezier(.34,1.56,.64,1) backwards}
+.pc-polaroid::before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:26px;translate:-50% 0;rotate:3deg;background:rgba(30,215,96,.3);border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 6px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.pc-photo{height:clamp(140px,26dvh,230px);overflow:hidden;border-radius:2px;background:#222}
+.pc-photo img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 24%;filter:contrast(1.04) saturate(1.05)}
+.pc-strip{padding:10px 6px 12px;color:#1c2333}
+.pc-label{display:block;font-size:.58rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#80796b}
+.pc-sig{margin:4px 0 0;font-family:"Great Vibes","Allura","Brush Script MT","Segoe Script",cursive;font-weight:400;font-size:clamp(2.5rem,11.5vw,3.2rem);line-height:1.05;letter-spacing:0;color:#14213d;transform:rotate(-2deg);transform-origin:left center;animation:pcWrite 1.3s .5s cubic-bezier(.22,1,.36,1) backwards}
+.pc-flourish{display:block;width:58%;height:10px;margin-top:0;overflow:visible}
+.pc-flourish path{fill:none;stroke:#14213d;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;animation:pcFlour 1s 1.3s cubic-bezier(.22,1,.36,1) forwards}
+
+/* links: six compact tiles, three per row */
+.pc-links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pc-link{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:11px 6px 9px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-decoration:none;text-align:center;animation:pcUp .5s cubic-bezier(.22,1,.36,1) backwards;transition:background-color .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.pc-link:nth-child(1){animation-delay:.6s}.pc-link:nth-child(2){animation-delay:.65s}.pc-link:nth-child(3){animation-delay:.7s}
+.pc-link:nth-child(4){animation-delay:.75s}.pc-link:nth-child(5){animation-delay:.8s}.pc-link:nth-child(6){animation-delay:.85s}
+@media(hover:hover){.pc-link:hover{background:rgba(255,255,255,.13);transform:translateY(-3px)}.pc-link:hover i{transform:scale(1.1) rotate(-4deg)}}
+.pc-link:active{transform:scale(.96)}
+.pc-link i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;flex:none;color:#fff;background:rgba(255,255,255,.12);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.pc-link[data-b=instagram] i{color:#ff8fc2;background:rgba(255,105,180,.17)}
+.pc-link[data-b=web] i{color:#b9a4ff;background:rgba(167,139,250,.17)}
+.pc-link[data-b=tree] i{color:#1ed760;background:rgba(30,215,96,.16)}
+.pc-link[data-b=facebook] i{color:#6aa8ff;background:rgba(66,133,244,.19)}
+.pc-link span{min-width:0;width:100%}
+.pc-link b{display:block;font-size:.8rem;line-height:1.2}
+.pc-link small{display:block;margin-top:1px;color:#b3b3b3;font-size:.62rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.pc-mail{margin:0;padding:15px;animation:pcUp .5s .9s cubic-bezier(.22,1,.36,1) backwards}
+.pc-note{margin:0;text-align:center;color:#b3b3b3;font-size:.76rem;line-height:1.55;animation:pcUp .5s .95s cubic-bezier(.22,1,.36,1) backwards}
+.pc-ver{opacity:.75}
+
+/* short screens: keep everything on one screen without scrolling */
+@media(max-height:760px){.pc-link small{display:none}.pc-link{padding:9px 4px 8px}.pc{gap:12px}}
+@media(max-height:640px){.pc-photo{height:21dvh}.pc-note{display:none}.pc-link i{width:30px;height:30px}}
+
+/* phones: the card is a bottom sheet */
+@media(max-width:900px){
+  #dA{width:100%;max-width:none;margin:auto auto 0;border-radius:20px 20px 0 0;padding:0}
+  #dA .grab{display:block;position:absolute;top:8px;left:50%;translate:-50% 0;z-index:7;margin:0;background:rgba(255,255,255,.6)}
+}
+
+@keyframes pcDrop{from{opacity:0;transform:translateY(-28px) rotate(-8deg) scale(.96)}to{opacity:1;transform:rotate(-2deg)}}
+@keyframes pcWrite{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% 0 -30% 0)}}
+@keyframes pcFlour{to{stroke-dashoffset:0}}
+@keyframes pcUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
