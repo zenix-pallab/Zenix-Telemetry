@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="assets/css/base.css?v=2.0.0">
-<link rel="stylesheet" href="assets/css/legal.css?v=2.0.0">
+<link rel="stylesheet" href="assets/css/base.css?v=2.1.1">
+<link rel="stylesheet" href="assets/css/legal.css?v=2.1.2">
 </head>
 <body class="legal">
 <a class="skip" href="#content">Skip to content</a>
@@ -37,7 +37,6 @@
 </header>
 
 <div class="l-wrap">
-  <nav class="toc" aria-label="On this page"><p class="t">On this page</p><a href="#who">Who we are</a><a href="#collect">What we collect</a><a href="#device">What is stored on your device</a><a href="#servers">What our servers and partners see</a><a href="#analytics">Cookies, analytics and ads</a><a href="#children">Children</a><a href="#choices">Your choices and rights</a><a href="#security">Security</a><a href="#transfers">International transfers</a><a href="#changes">Changes to this policy</a><a href="#contact">Contact</a></nav>
   <article id="content">
     <h1>Privacy Policy</h1>
     <p class="updated">Last updated: 28 November 2026</p>
@@ -74,7 +73,7 @@
         <tr><td>Vercel</td><td>Hosts this website</td><td>Keeps standard server logs, under Vercel's own privacy policy.</td></tr>
         <tr><td>GitHub (iptv-org.github.io)</td><td>Provides the public channel list</td><td>Receives your IP address when your browser downloads the list.</td></tr>
         <tr><td>Cloudflare (cdnjs)</td><td>Delivers the hls.js player library</td><td>Receives your IP address when the page loads.</td></tr>
-        <tr><td>Google Fonts</td><td>Delivers the Plus Jakarta Sans font</td><td>Receives your IP address when the page loads.</td></tr>
+        <tr><td>Google Fonts</td><td>Delivers the Plus Jakarta Sans and Great Vibes fonts</td><td>Receives your IP address when the page loads.</td></tr>
         <tr><td>Our Cloudflare Worker</td><td>Program guide and backup route</td><td>Receives the guide or stream address you ask for, and your IP address, as part of the request. Our Worker code does not save logs or store this data. Cloudflare may keep its own operational logs and show the owner aggregate request counts.</td></tr>
         <tr><td>Channel stream servers</td><td>Deliver the video</td><td>Run by many different third parties. When you play a channel directly they see your IP address and device. With the backup route they see Cloudflare's address instead of yours.</td></tr>
         <tr><td>Channel logo hosts</td><td>Show channel pictures</td><td>Each logo loads from the image host that the channel provides, without sending a referrer.</td></tr>
@@ -111,12 +110,15 @@
 </div>
 
 <footer class="l-foot">
-  <span>© <span id="yr">2026</span> Zenix Telemetry</span>
-  <a href="terms.html">Terms</a>
-  <a href="privacy.html">Privacy</a>
-  <a href="https://github.com/zenix-pallab/Zenix-Telemetry" target="_blank" rel="noopener noreferrer">GitHub</a>
-  <span class="sp"></span>
-  <a href="mailto:zenix.pallab@gmail.com">zenix.pallab@gmail.com</a>
+  <a class="brand" href="./" aria-label="Zenix Telemetry home"><svg class="logo" viewBox="0 0 234 64" role="img" aria-label="Zenix Telemetry" xmlns="http://www.w3.org/2000/svg"><g fill="#fff"><path d="M0 0H44V9L16 31H44V40H0V31L28 9H0Z"/><rect x="56" y="0" width="44" height="9"/><rect x="56" y="15.5" width="44" height="9"/><rect x="56" y="31" width="44" height="9"/><path d="M112 0H123L145 25V0H156V40H145L123 15V40H112Z"/><rect x="168" y="0" width="10" height="40"/></g><path d="M190 0H203L234 40H221Z" style="fill:var(--accent)"/><path d="M221 0H234L203 40H190Z" style="fill:var(--accent);fill-opacity:.7"/><text x="0" y="62" fill="#fff" fill-opacity=".85" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="11" font-weight="600" textLength="234" lengthAdjust="spacing">TELEMETRY</text></svg></a>
+  <nav class="l-links" aria-label="Footer">
+    <a href="./">Live TV</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html" aria-current="page">Privacy</a>
+    <a href="https://github.com/zenix-pallab/Zenix-Telemetry" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="mailto:zenix.pallab@gmail.com">Contact</a>
+  </nav>
+  <p class="copy">© 2026 Zenix Telemetry. Built by Pallab Ghosh.</p>
 </footer>
 </body>
 </html>
