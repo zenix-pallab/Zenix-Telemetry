@@ -4,7 +4,7 @@
    Constants you may want to change. Loaded first.
    ========================================================================== */
 
-const VERSION = "2.2.1";
+const VERSION = "2.2.2";
 
 // Public channel list (iptv-org). Streams are hosted by third parties, not by this site.
 const PLAYLIST = "https://iptv-org.github.io/iptv/index.m3u";
