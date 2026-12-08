@@ -11,6 +11,10 @@ Search thousands of public channels by country and category, rewind live TV, and
 
 </div>
 
+<p align="center">
+  <img src="assets/img/og-image.png" alt="Zenix Telemetry: a free live TV player" width="760">
+</p>
+
 ---
 
 ## Highlights
@@ -22,6 +26,7 @@ Search thousands of public channels by country and category, rewind live TV, and
 - **Smooth on slow internet.** Starts at the lowest quality and climbs gradually, buffers generously, and keeps a saved copy of the channel list so the app opens instantly.
 - **Quality and audio.** Pick a resolution or an audio language from the player menu.
 - **Favorites and Recent.** Saved in your browser. No account.
+- **Installable app (PWA).** Add it to your home screen or desktop, open it offline, and get safe in-app updates.
 - **Backup route.** Channels that can't play directly are retried through a small Cloudflare Worker.
 - **Frozen-stream detection.** If a channel stops sending video while still looking live, the player recovers, retries, and then tells you honestly.
 - **Made for touch.** Swipe up for full screen, double-tap the sides to skip 10 seconds, pinch to fill the screen, turn the phone sideways to go full screen, drag sheets down to close.
@@ -44,52 +49,68 @@ The site is plain HTML, CSS and JavaScript. There is no framework and no build s
 
 ## Project structure
 
+Every file and the folder it belongs in. Keep this layout exactly: the pages load files by these paths.
+
 ```
-Zenix-Telemetry/
+Zenix-Telemetry/                 <- the repository root (Vercel publishes this folder)
+├── index.html                   The app
+├── terms.html                   Terms & Conditions
+├── privacy.html                 Privacy Policy
+├── offline.html                 Shown when the app is opened offline for the first time
+├── 404.html                     Page not found
+├── sw.js                        Service worker (must stay in the root)
+├── site.webmanifest             App settings for "Install app" (must stay in the root)
+├── favicon.ico                  Browser tab icon
+├── vercel.json                  Headers and caching for Vercel
+├── robots.txt                   Search engine rules
+├── sitemap.xml                  Page list for search engines
+├── README.md                    This file (not published to the website)
+├── LICENSE                      MIT License, code only (not published)
+├── .gitignore                   Files Git should ignore
+├── .vercelignore                Files kept out of the website
+│
 ├── assets/
 │   ├── css/
-│   │   ├── base.css                        Colours, reset, shared parts, animations
-│   │   ├── components.css                  Cards, list, dialogs, developer card, menu
-│   │   ├── layout.css                      Header, page grid, footer
-│   │   ├── legal.css                       Terms and Privacy pages
-│   │   ├── player.css                      Video, controls, menu, gestures
-│   │   └── responsive.css                  Phones, tablets, large screens
-│   ├── img/
-│   │   ├── icons/
-│   │   │   ├── apple-touch-icon.png        iPhone home screen icon
-│   │   │   ├── favicon-32.png              Tab icon 32 px
-│   │   │   ├── favicon.svg                 Tab icon (vector)
-│   │   │   ├── icon-192.png                App icon 192 px
-│   │   │   ├── icon-512.png                App icon 512 px
-│   │   │   └── icon-maskable-512.png       Round-mask app icon
-│   │   ├── developer.jpg                   Developer photo
-│   │   ├── logo.svg                        Logo (standalone)
-│   │   └── og-image.png                    Link preview image (1200x630)
-│   └── js/
-│       ├── about.js                        Three-dot menu, developer card, app info
-│       ├── config.js                       Settings and version
-│       ├── guide.js                        Program guide
-│       ├── main.js                         Start-up and keyboard shortcuts
-│       ├── player.js                       Playback, timeline, gestures
-│       ├── playlist.js                     Download, cache and parse the channel list
-│       ├── ui.js                           List, search, filters, favorites
-│       └── utils.js                        Helpers, icons, storage, dialogs
-├── worker/
-│   ├── README.md                           This file
-│   └── worker.js                           Cloudflare Worker (guide + backup route)
-├── .gitignore                              Files Git should ignore
-├── .vercelignore                           Files not published to the website
-├── 404.html                                Page not found
-├── favicon.ico                             Browser tab icon (16, 32, 48 px)
-├── index.html                              The app
-├── LICENSE                                 MIT License (code only)
-├── privacy.html                            Privacy Policy
-├── README.md                               This file
-├── robots.txt                              Search engine rules
-├── site.webmanifest                        "Add to Home screen" settings
-├── sitemap.xml                             Page list for search engines
-├── terms.html                              Terms & Conditions
-└── vercel.json                             Headers and caching for Vercel
+│   │   ├── base.css             Colours, reset, shared parts, animations
+│   │   ├── layout.css           Header, page grid, footer
+│   │   ├── player.css           Video, controls, menu, gestures
+│   │   ├── components.css       Cards, list, dialogs, menus
+│   │   ├── developer.css        The Developer card
+│   │   ├── responsive.css       Phones, tablets, large screens
+│   │   ├── legal.css            Terms and Privacy pages
+│   │   └── offline.css          The offline page
+│   ├── js/                      Loaded in this order by index.html:
+│   │   ├── config.js            Settings and version
+│   │   ├── utils.js             Helpers, icons, storage, dialogs
+│   │   ├── playlist.js          Download, cache and parse the channel list
+│   │   ├── guide.js             Program guide
+│   │   ├── player.js            Playback, timeline, gestures
+│   │   ├── ui.js                List, search, filters, favorites
+│   │   ├── about.js             Three-dot menu, developer card, app info
+│   │   ├── pwa.js               Service worker registration, update prompt, shortcuts
+│   │   ├── main.js              Start-up and keyboard shortcuts
+│   │   └── offline.js           The offline page (own script)
+│   └── img/
+│       ├── developer.jpg        Developer photo
+│       ├── logo.svg             Logo
+│       ├── og-image.png         Link preview image (1200x630)
+│       └── icons/
+│           ├── favicon.svg
+│           ├── favicon-32.png
+│           ├── apple-touch-icon.png    iPhone home screen icon
+│           ├── icon-192.png            App icon
+│           ├── icon-512.png            App icon
+│           └── icon-maskable-512.png   Round-mask app icon (Android)
+│
+├── scripts/                     Developer tools (not published)
+│   └── bump-version.mjs         Sets one version number everywhere
+│
+├── worker/                      Cloudflare Worker (not published; deploy it on Cloudflare)
+│   ├── worker.js
+│   └── README.md
+│
+└── .well-known/                 Only for an Android app (APK): replace the placeholders
+    └── assetlinks.json          with the file from PWABuilder (see "Make an Android app")
 ```
 
 ## Getting started
@@ -121,7 +142,7 @@ Everything you may want to change is in [`assets/js/config.js`](assets/js/config
 | `CAT_NAME`, `CAT_ORDER` | Category display names and order |
 | `HLS_CFG` | hls.js tuning for slow connections and live rewind |
 
-> When you change a CSS or JS file, bump the `?v=2.1.0` number on its `<link>`/`<script>` tag in the HTML. The files are cached for a year, and the number tells browsers to fetch the new copy.
+> When you change any file, run `node scripts/bump-version.mjs 2.3.0` (use your new number). It updates every `?v=` and `VERSION` so the pages and the service worker agree. CSS and JS are cached for a year, and this number tells browsers (and the app) to fetch the new copy.
 
 ## Deploy
 
@@ -137,6 +158,52 @@ Everything you may want to change is in [`assets/js/config.js`](assets/js/config
 ### 2. Worker on Cloudflare (optional but recommended)
 
 Follow [`worker/README.md`](worker/README.md). It takes about three minutes and needs no tools. Then paste the Worker address into `PROXY` in `config.js`.
+
+## Install as an app (PWA)
+
+Zenix Telemetry is a Progressive Web App. On a phone or computer you can install it from the browser menu, or from the app's own **⋮ menu → Install app**, and it opens in its own window with the Zenix icon, like a normal app.
+
+- **Fast start.** The app's files are saved by a service worker (`sw.js`), so it opens at once, even on a slow connection.
+- **Works without internet.** The app opens offline with your last channel list, favorites and history. Playing a channel still needs internet, because the streams live elsewhere.
+- **Safe updates.** When a new version is released, a green "A new version is ready. Tap to update." message appears. Nothing reloads while you are watching.
+- **Home-screen shortcuts.** Long-press the icon (Android) for *Favorites*, *Recently watched* and *Search channels*.
+- **Never saved:** video streams, the Cloudflare Worker, the channel list and channel logos.
+
+**Releasing a new version:** change `VERSION` in `assets/js/config.js` and the `?v=` number on the `<link>`/`<script>` tags in `index.html` (use the same number). That is all: the service worker gets a new address (`sw.js?v=...`), installs the new files and offers the update.
+
+**Checking it:** open the site in Chrome, press `F12`, then **Application → Manifest** and **Service Workers**. **Lighthouse → Progressive Web App** gives a checklist. On iPhone use **Share → Add to Home Screen**.
+
+### Make an Android app (APK)
+
+The site is a valid PWA, so [PWABuilder](https://www.pwabuilder.com) can wrap it as an Android app. You do **not** need an APK just to install it: in Chrome use **⋮ → Install app** and you get the same app with no extra steps. Build an APK only if you want a file to share or to publish on the Play Store.
+
+**1. Build it on PWABuilder** with the live address `https://zenix-telemetry.vercel.app`, then choose **Android** and check these options:
+
+| Option | Value |
+|---|---|
+| Package ID | A unique name such as `app.vercel.zenix_telemetry` (write it down) |
+| App name / Launcher name | `Zenix Telemetry` / `Zenix` |
+| Host | `zenix-telemetry.vercel.app` (no `https://`, no trailing `/`) |
+| Start URL | `/` |
+| Display mode | Standalone |
+| Signing key | *New* (and keep the downloaded keystore file safe) |
+| Fallback behavior | Custom Tabs (or Web View if the app does not open) |
+
+**2. Put the `assetlinks.json` file in the project.** The downloaded PWABuilder zip contains a ready-made **`assetlinks.json`**. Copy it over the file in this repository at **`.well-known/assetlinks.json`** (the one here only holds placeholders), push, and check that `https://zenix-telemetry.vercel.app/.well-known/assetlinks.json` shows its text. It holds your app's **package name** and the **SHA-256 fingerprint** of the key it was signed with (also written in the zip's `signing-key-info.txt`), so it must come from the *same* build you install. Build again with a new key and the file must be replaced.
+
+> Without a matching `assetlinks.json` the app still opens, but with a browser address bar on top instead of full screen.
+
+**The app is installed but nothing happens when you tap it?** Check these, in order:
+
+| Check | What to do |
+|---|---|
+| Does the site open in Chrome on the same phone, and does **⋮ → Install app** work? | If yes, the site is fine and the problem is in the app wrapper. |
+| Is Chrome installed, enabled and up to date? | Apps made by PWABuilder open through Chrome. Update it from the Play Store. |
+| Is an older copy installed? | Uninstall it first. A new APK signed with a different key will not replace an old one. |
+| Is it the signed `.apk`? | Install the **signed** APK. The `.aab` file is only for the Play Store. |
+| Does the Host field include `https://` or a `/`? | It must be exactly `zenix-telemetry.vercel.app`. |
+| Is the manifest reachable? | `https://zenix-telemetry.vercel.app/site.webmanifest` must open in a browser. |
+| Still nothing? | Rebuild with **Fallback behavior = Web View**, uninstall the old app, install the new one, and clear its storage (Settings → Apps → Zenix → Storage). |
 
 ## Keyboard shortcuts
 
@@ -179,6 +246,8 @@ Current Chrome, Edge, Firefox and Safari. Safari on iPhone uses an in-page full 
 | No "On now" card | Program information exists only for some channels, from a free community guide. Channels without data show nothing. |
 | The page is blank locally | Open it through a local server, not by double-clicking the file. |
 | Changes to CSS/JS don't appear | Bump the `?v=` number, or hard-refresh. |
+| The app is installed but does not open | See [Make an Android app (APK)](#make-an-android-app-apk). |
+| The site shows old content after an update | Run `node scripts/bump-version.mjs <new number>`, push, then tap "Update" in the app. |
 
 ## Important notice about content
 
@@ -193,6 +262,14 @@ No accounts, no analytics, no ads, no cookies. Favorites, history and settings s
 Bug reports and ideas are welcome. Open an [issue](https://github.com/zenix-pallab/Zenix-Telemetry/issues) or email the address above. If you send a pull request, please keep the project dependency-free (plain HTML, CSS and JavaScript) and test on a phone-sized screen as well as a desktop one.
 
 ## Changelog
+
+**2.2.2**
+- Web app manifest now uses plain `/` for `id`, `start_url` and `scope` (best compatibility with app builders)
+- `.well-known/assetlinks.json` template and a step-by-step APK guide
+
+**2.2.1**
+- Installable app (PWA): service worker, offline page, safe in-app updates, home-screen shortcuts
+- Version script (`scripts/bump-version.mjs`) and Android app (APK) guide
 
 **2.1.0**
 - Three-dot menu: Share, Install app, App info, Developer info, Privacy Policy, Terms of Use
