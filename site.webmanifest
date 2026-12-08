@@ -1,0 +1,90 @@
+{
+  "name": "Zenix Telemetry",
+  "short_name": "Zenix",
+  "description": "A fast, free live TV player. Search public channels by country and category, rewind live TV and see what's on now.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "categories": [
+    "entertainment",
+    "video"
+  ],
+  "icons": [
+    {
+      "src": "assets/img/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "auto"
+    ]
+  },
+  "shortcuts": [
+    {
+      "name": "Favorites",
+      "short_name": "Favorites",
+      "description": "Open your favorite channels",
+      "url": "/?tab=fav",
+      "icons": [
+        {
+          "src": "assets/img/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Recently watched",
+      "short_name": "Recent",
+      "description": "Jump back to channels you watched",
+      "url": "/?tab=recent",
+      "icons": [
+        {
+          "src": "assets/img/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Search channels",
+      "short_name": "Search",
+      "description": "Search every country",
+      "url": "/?search=1",
+      "icons": [
+        {
+          "src": "assets/img/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
