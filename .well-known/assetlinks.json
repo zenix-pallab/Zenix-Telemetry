@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.zenix_telemetry.twa",
+        "sha256_cert_fingerprints": ["08:22:72:ED:56:80:1B:8B:75:A0:21:A5:EB:EE:87:31:5B:B8:99:7A:D3:56:90:3A:2B:B9:33:C1:AF:88:66:38"]
+      }
+    }]
