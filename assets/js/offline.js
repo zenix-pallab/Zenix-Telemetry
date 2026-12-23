@@ -1,19 +1,16 @@
 "use strict";
 /* ==========================================================================
    Zenix Telemetry — offline.js
-   Script for offline.html: retry button, and reopen the page when the internet returns.
+   The offline page: "Try again" button, and an automatic return when the internet is back.
    ========================================================================== */
 
-const statusEl = document.getElementById("status");
+(function(){
+  const btn = document.getElementById("retry"), msg = document.getElementById("status");
+  const go = () => { btn.disabled = true; msg.textContent = "Checking your connection…"; location.replace("./"); };
 
-function retry(){
-  statusEl.textContent = "Checking your connection…";
-  if (!navigator.onLine){
-    setTimeout(() => { statusEl.textContent = "Still offline. This page will reopen the app as soon as you are connected."; }, 700);
-    return;
-  }
-  location.reload();
-}
-
-document.getElementById("retry").addEventListener("click", retry);
-addEventListener("online", () => location.reload());
+  btn.addEventListener("click", () => {
+    if (navigator.onLine === false){ msg.textContent = "Still offline. Check your Wi-Fi or mobile data."; return; }
+    go();
+  });
+  window.addEventListener("online", () => { msg.textContent = "You're back online."; setTimeout(go, 700); });
+})();
