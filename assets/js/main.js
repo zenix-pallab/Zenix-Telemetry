@@ -11,7 +11,7 @@ async function init(){
     // first visit: start with the country of the browser language, if the list has it
     if (store.get("dk:f", null) === null){ try{ const r = new Intl.Locale(navigator.language).region; if (r && m.has(r)) F.co = r; }catch{} }
     if (F.co && !m.has(F.co)) F.co = "";
-    favLabel(); applyFilters(); idle(); moveInd();
+    favLabel(); applyFilters(); idle(); moveInd(); applyLaunchParams();
   }catch{
     list.innerHTML = ""; note("<b>Couldn't load the channel list</b>Check your internet connection and try again.", ["Try again", init]);
     overlay({title:"Couldn't load channels", text:"Check your internet connection, then try again.", actions:[["Try again", init, true]]});
@@ -23,7 +23,7 @@ function bindKeys(){
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = e.target.tagName;
     if (e.key === "Escape"){ if (tag === "INPUT") e.target.blur(); else if (stage.classList.contains("pfs")) exitFs(); return; }
-    if (/INPUT|SELECT|TEXTAREA/.test(tag) || document.querySelector("dialog[open]")) return;
+    if (/INPUT|SELECT|TEXTAREA/.test(tag) || document.querySelector("dialog[open]") || !$("#appMenu").hidden) return;
     if (tag === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
     const k = e.key.toLowerCase();
     if (k === "/"){ e.preventDefault(); $("#q").focus(); }
@@ -38,11 +38,23 @@ function bindKeys(){
   });
 }
 
+// Home-screen shortcuts open the app on a specific tab (?tab=fav, ?tab=recent, ?search=1)
+function applyLaunchParams(){
+  const p = new URLSearchParams(location.search), t = p.get("tab");
+  if (t === "fav" || t === "recent") setTab(t);
+  if (p.has("search")){ if (mobileQ.matches) $("#sopen").click(); else $("#q").focus(); }
+}
+
+function bindNetwork(){
+  addEventListener("offline", () => toast("You're offline. Channels need an internet connection to play.", 4500));
+  addEventListener("online", () => toast("Back online"));
+}
+
 function boot(){
   injectIcons();
   enhanceDialogs();
   ensureInd();
-  bindPlayer(); bindGuide(); bindUI(); bindAbout(); bindKeys();
+  bindPlayer(); bindGuide(); bindUI(); bindAbout(); bindKeys(); bindNetwork(); bindConsent();
   addEventListener("resize", debounce(moveInd, 120));
   document.fonts?.ready.then(moveInd);
   init();
