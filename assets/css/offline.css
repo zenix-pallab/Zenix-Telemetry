@@ -1,27 +1,26 @@
 /* ==========================================================================
    Zenix Telemetry — offline.css
-   Styles for offline.html only. Standalone on purpose (no other CSS needed).
+   The page shown when the app is opened without internet. Self-contained on purpose.
    ========================================================================== */
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));text-align:center;color:#fff;
-  background:radial-gradient(circle at 50% 28%,rgba(30,215,96,.14),transparent 60%),#121212;
-  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-.off{max-width:440px;animation:in .6s cubic-bezier(.22,1,.36,1)}
-.logo{display:block;height:56px;width:auto;margin:0 auto 30px}
-.ic{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#b3b3b3}
-.ic svg{display:block;margin:0}
-h1{margin:0 0 8px;font-size:1.5rem;font-weight:800}
-p{margin:0 0 26px;color:#b3b3b3}
-.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 26px;background:#1f1f1f;color:#fff;
-  font:inherit;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;
-  transition:transform .2s cubic-bezier(.22,1,.36,1),filter .2s}
-.btn.pri{background:#1ed760;color:#000}
-.btn:active{transform:scale(.95)}
-@media(hover:hover){.btn:hover{filter:brightness(1.2)}}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.status{margin:22px 0 0;min-height:1.5em;font-size:.88rem}
-@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{display:grid;place-items:center;padding:24px;text-align:center;color:#fff;
+  background:radial-gradient(circle at 50% 26%,rgba(30,215,96,.15),transparent 60%),#121212;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.of{max-width:440px;animation:rise .6s cubic-bezier(.22,1,.36,1)}
+.of-logo{display:block;height:56px;width:auto;margin:0 auto 34px;--accent:#1ed760}
+.of-ic{position:relative;width:76px;height:76px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#b3b3b3}
+.of-ic::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.1);animation:ring 2.4s ease-out infinite}
+h1{margin:0 0 8px;font-size:1.55rem;font-weight:800;letter-spacing:-.01em}
+.of p{margin:0 0 26px;color:#b3b3b3}
+.of-btn{border:0;border-radius:999px;padding:13px 28px;background:#1ed760;color:#000;font:inherit;font-weight:800;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),filter .2s}
+.of-btn:active{transform:scale(.96)}
+@media(hover:hover){.of-btn:hover{filter:brightness(1.1);transform:scale(1.03)}}
+.of-btn:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.of-status{margin:18px 0 0;min-height:1.5em;font-size:.88rem}
+
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ring{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
