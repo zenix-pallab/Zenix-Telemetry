@@ -3,11 +3,11 @@
    - Saves the app's own files, so the app opens fast and also works offline.
    - Never touches video streams, the Worker, the channel list or channel logos.
    - New versions wait until the user taps "Update" (a video is never interrupted).
-   The version comes from the address this file is loaded from (sw.js?v=...).
+   The version below is set by scripts/bump-version.mjs; a new number makes browsers install a new worker.
    ========================================================================== */
 "use strict";
 
-const V = new URL(self.location.href).searchParams.get("v") || "dev";
+const V = "2.4.1";
 const CACHE = `zenix-${V}`;
 const SCOPE = self.registration.scope;                 // works at the site root and in a sub-folder
 const url = p => new URL(p, SCOPE).href;
