@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Zenix">
+<meta name="apple-mobile-web-app-title" content="Zenix Telemetry">
 <link rel="canonical" href="https://zenix-telemetry.vercel.app/">
 
 <!-- Social preview -->
@@ -36,24 +36,26 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Great+Vibes&display=swap">
 
 <!-- Styles (order matters) -->
-<link rel="stylesheet" href="assets/css/base.css?v=2.2.2">
-<link rel="stylesheet" href="assets/css/layout.css?v=2.2.2">
-<link rel="stylesheet" href="assets/css/player.css?v=2.2.2">
-<link rel="stylesheet" href="assets/css/components.css?v=2.2.2">
-<link rel="stylesheet" href="assets/css/responsive.css?v=2.2.2">
-<link rel="stylesheet" href="assets/css/developer.css?v=2.2.2">
+<link rel="stylesheet" href="assets/css/base.css?v=2.4.1">
+<link rel="stylesheet" href="assets/css/layout.css?v=2.4.1">
+<link rel="stylesheet" href="assets/css/player.css?v=2.4.1">
+<link rel="stylesheet" href="assets/css/components.css?v=2.4.1">
+<link rel="stylesheet" href="assets/css/responsive.css?v=2.4.1">
+<link rel="stylesheet" href="assets/css/developer.css?v=2.4.1">
+<link rel="stylesheet" href="assets/css/consent.css?v=2.4.1">
 
 <!-- Scripts (order matters; all deferred) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
-<script src="assets/js/config.js?v=2.2.2" defer></script>
-<script src="assets/js/utils.js?v=2.2.2" defer></script>
-<script src="assets/js/playlist.js?v=2.2.2" defer></script>
-<script src="assets/js/guide.js?v=2.2.2" defer></script>
-<script src="assets/js/player.js?v=2.2.2" defer></script>
-<script src="assets/js/ui.js?v=2.2.2" defer></script>
-<script src="assets/js/about.js?v=2.2.2" defer></script>
-<script src="assets/js/pwa.js?v=2.2.2" defer></script>
-<script src="assets/js/main.js?v=2.2.2" defer></script>
+<script src="assets/js/config.js?v=2.4.1" defer></script>
+<script src="assets/js/utils.js?v=2.4.1" defer></script>
+<script src="assets/js/playlist.js?v=2.4.1" defer></script>
+<script src="assets/js/guide.js?v=2.4.1" defer></script>
+<script src="assets/js/player.js?v=2.4.1" defer></script>
+<script src="assets/js/ui.js?v=2.4.1" defer></script>
+<script src="assets/js/about.js?v=2.4.1" defer></script>
+<script src="assets/js/consent.js?v=2.4.1" defer></script>
+<script src="assets/js/pwa.js?v=2.4.1" defer></script>
+<script src="assets/js/main.js?v=2.4.1" defer></script>
 </head>
 <body>
 <a class="skip" href="#list">Skip to channels</a>
@@ -227,6 +229,17 @@
     <div class="irow"><b>License</b><span>MIT</span></div>
   </div>
   <p class="gnote">Zenix Telemetry does not host or store any video. Streams belong to their owners and are delivered by third parties.</p>
+</dialog>
+
+<!-- Welcome screen: agreement to the Terms and Privacy Policy (only its button closes it) -->
+<dialog class="sheet" id="dT" data-required aria-labelledby="tT" aria-describedby="tD">
+  <div class="tw">
+    <div class="tw-logo" id="twLogo"></div>
+    <h2 id="tT">Welcome to Zenix Telemetry</h2>
+    <p class="tw-p" id="tD">Free live TV from public channels. We don't host any video, and there are no accounts or tracking.</p>
+    <p class="tw-agree">By tapping <b>Continue</b>, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+    <button class="btn pri tw-btn" id="twOk" type="button">Continue</button>
+  </div>
 </dialog>
 
 <noscript><p class="noscript">Zenix Telemetry needs JavaScript to play live TV. Please enable JavaScript and reload this page.</p></noscript>
