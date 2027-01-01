@@ -7,7 +7,7 @@
    ========================================================================== */
 "use strict";
 
-const V = "2.5.2";
+const V = "2.5.3";
 const CACHE = `zenix-${V}`;
 const SCOPE = self.registration.scope;                 // works at the site root and in a sub-folder
 const url = p => new URL(p, SCOPE).href;
