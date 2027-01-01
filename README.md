@@ -48,13 +48,13 @@ Open the site and add it to your Home screen. It then starts **full screen with 
 
 **Long-press the icon** on Android to jump straight to a place:
 
-| Shortcut | Opens |
-|---|---|
-| ⭐ **Favorites** | Your starred channels |
-| 🕘 **Recently watched** | The channels you watched last |
-| 🔎 **Search channels** | The search box, ready to type |
+| Icon | Shortcut | Opens |
+|:---:|---|---|
+| <img src="assets/img/shortcuts/favorites.png" width="48" alt="Favorites icon"> | **Favorites** | Your starred channels |
+| <img src="assets/img/shortcuts/recent.png" width="48" alt="Recently watched icon"> | **Recently watched** | The channels you watched last |
+| <img src="assets/img/shortcuts/search.png" width="48" alt="Search icon"> | **Search channels** | The search box, ready to type |
 
-The icon, name, colours and shortcuts live in [`site.webmanifest`](site.webmanifest); the round shortcut icons are in [`assets/img/shortcuts/`](assets/img/shortcuts).
+The icon, name, colours and shortcuts live in [`site.webmanifest`](site.webmanifest); the shortcut icons are in [`assets/img/shortcuts/`](assets/img/shortcuts).
 
 ## ⚙️ How it works
 
@@ -118,9 +118,20 @@ Zenix-Telemetry/                 <- the repository root (Vercel publishes this f
 │       ├── developer.jpg        Developer photo
 │       ├── logo.svg             Logo
 │       ├── og-image.png         Link preview image (1200x630)
-│       ├── icons/               favicon.svg, favicon-32.png, apple-touch-icon.png,
-│       │                        icon-192.png, icon-512.png, icon-maskable-512.png
-│       └── shortcuts/           favorites.png, recent.png, search.png (round icons)
+│       ├── icons/               App and browser icons
+│       │   ├── favicon.svg              Browser tab (vector)
+│       │   ├── favicon-32.png           Browser tab (32x32)
+│       │   ├── apple-touch-icon.png     iPhone / iPad Home screen
+│       │   ├── icon-192.png             Android app icon
+│       │   ├── icon-512.png             Android app icon, large
+│       │   └── icon-maskable-512.png    Android adaptive icon
+│       └── shortcuts/           Long-press menu icons
+│           ├── favorites.png            Favorites (star)
+│           ├── favorites-maskable.png
+│           ├── recent.png               Recently watched (history clock)
+│           ├── recent-maskable.png
+│           ├── search.png               Search channels (magnifier)
+│           └── search-maskable.png
 │
 ├── scripts/                     Developer tools (not published)
 │   └── bump-version.mjs         Sets one version number everywhere
@@ -163,13 +174,13 @@ Everything you may want to change is in [`assets/js/config.js`](assets/js/config
 
 ### Releasing a change
 
-CSS and JS files are cached for a year, and each page asks for them as `file.css?v=2.4.1`. After you change any file, run
+CSS and JS files are cached for a year, and each page asks for them as `file.css?v=2.5.2`. After you change any file, run
 
 ```bash
-node scripts/bump-version.mjs 2.5.0     # use your new number
+node scripts/bump-version.mjs 2.5.3     # use your new number
 ```
 
-It updates `VERSION`, the version inside `sw.js`, and every `?v=` so browsers fetch the new files. Returning visitors then see **"A new version is ready. Tap to update."** Then commit and push.
+It updates `VERSION`, the version inside `sw.js`, and every `?v=` (pages and `site.webmanifest`) so browsers fetch the new files. Returning visitors then see **"A new version is ready. Tap to update."** Then commit and push.
 
 ## ☁️ Deploy
 
@@ -256,7 +267,14 @@ The source code is released under the [MIT License](LICENSE). The **Zenix Teleme
 
 ## 🧾 Changelog
 
-**Latest fix**
+**2.5.2**
+- The Favorites shortcut icon is a star again
+
+**2.5.1**
+- New shortcut icons: a scalloped green badge with a star, a history clock and a magnifier
+
+**2.5.0**
+- A separate round icon for each Home-screen shortcut, with a maskable version for Android
 - Restored the missing welcome screen files (`consent.js`, `consent.css`), so start-up finishes again: channel list, home screen and **Resume** button
 - The **Resume** button now fits inside the player on small phones
 
