@@ -174,10 +174,10 @@ Everything you may want to change is in [`assets/js/config.js`](assets/js/config
 
 ### Releasing a change
 
-CSS and JS files are cached for a year, and each page asks for them as `file.css?v=2.5.2`. After you change any file, run
+CSS and JS files are cached for a year, and each page asks for them as `file.css?v=2.5.3`. After you change any file, run
 
 ```bash
-node scripts/bump-version.mjs 2.5.3     # use your new number
+node scripts/bump-version.mjs 2.5.4     # use your new number
 ```
 
 It updates `VERSION`, the version inside `sw.js`, and every `?v=` (pages and `site.webmanifest`) so browsers fetch the new files. Returning visitors then see **"A new version is ready. Tap to update."** Then commit and push.
@@ -266,6 +266,10 @@ The source code is released under the [MIT License](LICENSE). The **Zenix Teleme
 - [epgshare01](https://epgshare01.online) for community program guide data
 
 ## 🧾 Changelog
+
+**2.5.3**
+- The offline page now appears as soon as the internet drops, even while a channel is playing
+- No more white box around the Terms link on the welcome screen
 
 **2.5.2**
 - The Favorites shortcut icon is a star again
