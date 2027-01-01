@@ -163,10 +163,10 @@ Everything you may want to change is in [`assets/js/config.js`](assets/js/config
 
 ### Releasing a change
 
-CSS and JS files are cached for a year, and each page asks for them as `file.css?v=2.4.0`. After you change any file, run
+CSS and JS files are cached for a year, and each page asks for them as `file.css?v=2.4.1`. After you change any file, run
 
 ```bash
-node scripts/bump-version.mjs 2.4.1     # use your new number
+node scripts/bump-version.mjs 2.5.0     # use your new number
 ```
 
 It updates `VERSION`, the version inside `sw.js`, and every `?v=` so browsers fetch the new files. Returning visitors then see **"A new version is ready. Tap to update."** Then commit and push.
@@ -225,6 +225,7 @@ In the channel list, `↑` `↓` move between channels and `Enter` plays.
 |---|---|
 | A channel does not play | Many public streams are offline, region-locked, or block other websites. The player tries the backup route automatically, then marks the channel "Offline" for a few minutes. |
 | No "On now" card | Program information exists only for some channels, from a free community guide. Channels without data show nothing. |
+| Empty channel list and blank home screen | A file that `index.html` loads is missing, so start-up stops. Open the browser console (F12), look for a 404, and upload that file. |
 | The page is blank locally | Open it through a local server, not by double-clicking the file. |
 | A change does not show up | Run the bump script, push, then tap **Update** when "A new version is ready" appears (or close and reopen the app). |
 | The offline page shows although I am online | Tap **Try again**. If it stays, check that the phone really has internet. |
@@ -254,6 +255,10 @@ The source code is released under the [MIT License](LICENSE). The **Zenix Teleme
 - [epgshare01](https://epgshare01.online) for community program guide data
 
 ## 🧾 Changelog
+
+**Latest fix**
+- Restored the missing welcome screen files (`consent.js`, `consent.css`), so start-up finishes again: channel list, home screen and **Resume** button
+- The **Resume** button now fits inside the player on small phones
 
 **2.4.1**
 - Service worker and offline page kept: the app opens fast and shows a friendly page without internet
