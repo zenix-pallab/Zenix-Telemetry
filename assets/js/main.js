@@ -46,7 +46,19 @@ function applyLaunchParams(){
 }
 
 function bindNetwork(){
-  addEventListener("offline", () => toast("You're offline. Channels need an internet connection to play.", 4500));
+  // Show the offline page as soon as the connection drops (it returns here when the internet is back)
+  let wait = 0;
+  const goOffline = () => {
+    clearTimeout(wait);
+    wait = setTimeout(async () => {          // short pause, so switching Wi-Fi to mobile data does nothing
+      if (navigator.onLine) return;
+      const saved = await window.caches?.match("offline.html", {ignoreSearch: true});
+      if (saved && navigator.serviceWorker?.controller) location.replace("offline.html");
+      else toast("You're offline. Channels need an internet connection to play.", 4500);
+    }, 1500);
+  };
+  addEventListener("offline", goOffline);
+  if (!navigator.onLine) goOffline();
   addEventListener("online", () => toast("Back online"));
 }
 
