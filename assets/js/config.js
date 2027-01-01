@@ -7,7 +7,7 @@
 // Date of the current Terms and Privacy Policy. Change it when you change those pages: everyone is then asked to agree again.
 const TERMS_VERSION = "2026-12-09";
 
-const VERSION = "2.4.1";
+const VERSION = "2.5.2";
 
 // Public channel list (iptv-org). Streams are hosted by third parties, not by this site.
 const PLAYLIST = "https://iptv-org.github.io/iptv/index.m3u";
