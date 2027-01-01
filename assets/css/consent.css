@@ -7,3 +7,4 @@
 .tw-agree b{color:var(--ink)}
 .tw-btn{width:100%;padding:14px}
 #dT .grab{display:none}
+#dT:focus,#dT:focus-visible{outline:none}
