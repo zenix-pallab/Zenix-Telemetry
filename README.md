@@ -18,6 +18,19 @@ Search thousands of public channels, rewind live TV, and see what's on now. Made
 
 ---
 
+## 📸 Screenshots
+
+<p align="center">
+  <img src="assets/img/screenshots/phone-home.png" width="30%" alt="Channel list on a phone">
+  <img src="assets/img/screenshots/phone-search.png" width="30%" alt="Search on a phone">
+  <img src="assets/img/screenshots/phone-favorites.png" width="30%" alt="Favorites on a phone">
+</p>
+<p align="center">
+  <img src="assets/img/screenshots/desktop-home.png" width="92%" alt="Zenix Telemetry on a computer">
+</p>
+
+<sub>Taken with made-up sample channels.</sub>
+
 ## ✨ Features
 
 | | |
@@ -125,13 +138,22 @@ Zenix-Telemetry/                 <- the repository root (Vercel publishes this f
 │       │   ├── icon-192.png             Android app icon
 │       │   ├── icon-512.png             Android app icon, large
 │       │   └── icon-maskable-512.png    Android adaptive icon
-│       └── shortcuts/           Long-press menu icons
-│           ├── favorites.png            Favorites (star)
-│           ├── favorites-maskable.png
-│           ├── recent.png               Recently watched (history clock)
-│           ├── recent-maskable.png
-│           ├── search.png               Search channels (magnifier)
-│           └── search-maskable.png
+│       ├── shortcuts/           Long-press menu icons
+│       │   ├── favorites.png            Favorites (star)
+│       │   ├── favorites-maskable.png
+│       │   ├── recent.png               Recently watched (history clock)
+│       │   ├── recent-maskable.png
+│       │   ├── search.png               Search channels (magnifier)
+│       │   └── search-maskable.png
+│       └── screenshots/         README and install-screen pictures
+│           ├── phone-home.png
+│           ├── phone-search.png
+│           ├── phone-favorites.png
+│           └── desktop-home.png
+│
+├── .github/                     GitHub settings (not published)
+│   └── workflows/
+│       └── bump-version.yml     "Bump App Version" workflow
 │
 ├── scripts/                     Developer tools (not published)
 │   └── bump-version.mjs         Sets one version number everywhere
@@ -172,15 +194,21 @@ Everything you may want to change is in [`assets/js/config.js`](assets/js/config
 | `CAT_NAME`, `CAT_ORDER` | Category display names and order |
 | `HLS_CFG` | hls.js tuning for slow connections and live rewind |
 
-### Releasing a change
+### Version Bumping / Release
 
-CSS and JS files are cached for a year, and each page asks for them as `file.css?v=2.5.3`. After you change any file, run
+CSS and JS files are cached for a year, so give every release a new version number. No computer is needed: the **Bump App Version** workflow does it on GitHub.
 
-```bash
-node scripts/bump-version.mjs 2.5.4     # use your new number
-```
+1. Upload or commit your changed files to the repository **first**.
+2. Open the repository's **Actions** tab.
+3. Choose **Bump App Version** in the list of workflows.
+4. Tap **Run workflow**, keep the `main` branch, and enter a new number such as `2.5.5` (three numbers, no `v`).
+5. Tap the green **Run workflow** button and wait for the green tick.
 
-It updates `VERSION`, the version inside `sw.js`, and every `?v=` (pages and `site.webmanifest`) so browsers fetch the new files. Returning visitors then see **"A new version is ready. Tap to update."** Then commit and push.
+The workflow runs `scripts/bump-version.mjs`, which updates `VERSION` in `config.js`, the version in `sw.js` and every `?v=` (pages and `site.webmanifest`), then commits and pushes. Vercel redeploys, and returning visitors see **"A new version is ready."** with an **Update** button.
+
+> On a phone, if the Actions tab or **Run workflow** is hidden, switch your browser to **Desktop site**.
+
+With a computer you can also run `node scripts/bump-version.mjs 2.5.5`, then commit and push.
 
 ## ☁️ Deploy
 
@@ -191,7 +219,7 @@ It updates `VERSION`, the version inside `sw.js`, and every `?v=` (pages and `si
 3. Framework preset: **Other**. Leave *Build Command* and *Output Directory* empty.
 4. Deploy. Every push to `main` redeploys automatically.
 
-`vercel.json` adds security headers and caching. `.vercelignore` keeps the README, license, scripts and Worker out of the published site.
+`vercel.json` adds security headers and caching. `.vercelignore` keeps the README, license, scripts, workflow and Worker out of the published site.
 
 ### 2. Worker on Cloudflare (optional but recommended)
 
@@ -266,6 +294,11 @@ The source code is released under the [MIT License](LICENSE). The **Zenix Teleme
 - [epgshare01](https://epgshare01.online) for community program guide data
 
 ## 🧾 Changelog
+
+**2.5.4**
+- The update message now has an **Update** button
+- The offline page appears with a staggered animation
+- Added the **Bump App Version** workflow
 
 **2.5.3**
 - The offline page now appears as soon as the internet drops, even while a channel is playing
