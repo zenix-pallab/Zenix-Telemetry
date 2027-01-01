@@ -107,5 +107,35 @@
         }
       ]
     }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/img/screenshots/phone-home.png?v=2.5.4",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Channel list"
+    },
+    {
+      "src": "assets/img/screenshots/phone-search.png?v=2.5.4",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Search all countries"
+    },
+    {
+      "src": "assets/img/screenshots/phone-favorites.png?v=2.5.4",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Favorites"
+    },
+    {
+      "src": "assets/img/screenshots/desktop-home.png?v=2.5.4",
+      "sizes": "1366x768",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Desktop view"
+    }
   ]
 }
