@@ -1,0 +1,9 @@
+/* Zenix Telemetry — consent.css: the welcome screen */
+.tw{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:6px 2px}
+.tw-logo svg{display:block;width:170px;max-width:100%;height:auto}
+.tw-p{margin:0;color:var(--mute)}
+.tw-agree{margin:0;font-size:.85rem;color:var(--mute)}
+.tw-agree a{color:var(--accent)}
+.tw-agree b{color:var(--ink)}
+.tw-btn{width:100%;padding:14px}
+#dT .grab{display:none}
