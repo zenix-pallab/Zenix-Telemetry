@@ -7,7 +7,7 @@
    ========================================================================== */
 "use strict";
 
-const V = "2.4.1";
+const V = "2.5.2";
 const CACHE = `zenix-${V}`;
 const SCOPE = self.registration.scope;                 // works at the site root and in a sub-folder
 const url = p => new URL(p, SCOPE).href;
@@ -17,7 +17,8 @@ const OFFLINE = url("offline.html");
 // Saved in addition to the files that index.html asks for
 const EXTRA = ["offline.html", "terms.html", "privacy.html", "site.webmanifest", "favicon.ico",
   "assets/img/logo.svg", "assets/img/developer.jpg", "assets/img/icons/icon-192.png", "assets/img/icons/favicon-32.png",
-  "assets/img/icons/apple-touch-icon.png"].map(url);
+  "assets/img/icons/apple-touch-icon.png",
+  "assets/img/shortcuts/favorites.png", "assets/img/shortcuts/recent.png", "assets/img/shortcuts/search.png"].map(url);
 // Files the other pages ask for with the version number in the address (must match exactly)
 const VERSIONED = ["assets/css/offline.css", "assets/js/offline.js", "assets/css/legal.css"].map(p => url(`${p}?v=${V}`));
 // Third-party files the app needs to start (fetched with CORS, so they can be saved safely)
