@@ -3,7 +3,7 @@
 //
 //   node scripts/bump-version.mjs 2.3.0
 //
-// It changes: VERSION in assets/js/config.js and the version inside sw.js, and every "?v=..." in the .html files.
+// It changes: VERSION in assets/js/config.js and the version inside sw.js, and every "?v=..." in the .html files and site.webmanifest.
 // The ?v= number makes browsers fetch fresh CSS and JS (they are cached for a year), and a new sw.js
 // makes returning visitors see "A new version is ready. Tap to update." Then commit and push.
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
@@ -26,5 +26,7 @@ edit("assets/js/config.js", s => s.replace(/const VERSION = "[\d.]+";/, `const V
 edit("sw.js", s => s.replace(/const V = "[\d.]+";/, `const V = "${version}";`));
 for (const file of readdirSync(root).filter(n => n.endsWith(".html")))
   edit(file, s => s.replace(/\?v=[\d.]+/g, `?v=${version}`));
+
+edit("site.webmanifest", s => s.replace(/\?v=[\d.]+/g, `?v=${version}`));
 
 console.log(`Version is now ${version}.`);
