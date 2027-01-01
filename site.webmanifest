@@ -54,9 +54,16 @@
       "url": "/?tab=fav",
       "icons": [
         {
-          "src": "assets/img/icons/icon-192.png",
+          "src": "assets/img/shortcuts/favorites.png?v=2.5.2",
           "sizes": "192x192",
-          "type": "image/png"
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "assets/img/shortcuts/favorites-maskable.png?v=2.5.2",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "maskable"
         }
       ]
     },
@@ -67,9 +74,16 @@
       "url": "/?tab=recent",
       "icons": [
         {
-          "src": "assets/img/icons/icon-192.png",
+          "src": "assets/img/shortcuts/recent.png?v=2.5.2",
           "sizes": "192x192",
-          "type": "image/png"
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "assets/img/shortcuts/recent-maskable.png?v=2.5.2",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "maskable"
         }
       ]
     },
@@ -80,9 +94,16 @@
       "url": "/?search=1",
       "icons": [
         {
-          "src": "assets/img/icons/icon-192.png",
+          "src": "assets/img/shortcuts/search.png?v=2.5.2",
           "sizes": "192x192",
-          "type": "image/png"
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "assets/img/shortcuts/search-maskable.png?v=2.5.2",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "maskable"
         }
       ]
     }
