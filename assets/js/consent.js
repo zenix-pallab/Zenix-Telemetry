@@ -21,4 +21,7 @@ function bindConsent(){
   // Only the Continue button may close this screen (not Back, Esc, backdrop or swipe)
   d.addEventListener("close", () => { if (!accepted) openDialog(d); });
   openDialog(d);
+  // The browser would focus the first link and draw a box around it, so focus the sheet itself
+  d.tabIndex = -1;
+  d.focus();
 }
