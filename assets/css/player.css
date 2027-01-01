@@ -76,3 +76,10 @@ video.in{animation:vidIn .8s var(--ease)}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
 .hud{position:absolute;top:14%;left:50%;translate:-50% 0;z-index:4;background:rgba(0,0,0,.72);color:#fff;font-weight:800;padding:8px 18px;border-radius:999px;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
 .hud.on{opacity:1}
+
+/* With a Resume button, shrink the welcome block so it fits inside a phone-sized player */
+@media (max-width:600px){
+  .ov:has(.ov-logo):has(.acts-row){padding:10px 16px}
+  .ov-logo:has(~ .acts-row) .logo{height:34px;margin-bottom:10px}
+  .ov-logo ~ p:has(+ .acts-row){font-size:.8rem;margin-bottom:10px}
+}
