@@ -5,7 +5,7 @@
    ========================================================================== */
 
 const list = $("#list");
-let filtered = [], shown = 0, tab = "all", searchToks = [], sinfo = null;
+let filtered = [], shown = 0, tab = "all", searchToks = [], sinfo = null, sugg = null;
 let F = {co:"", ca:"", ...store.get("dk:f", {})};          // selected country and category
 const favs = new Set(store.get("dk:favs", []));
 let recent = store.get("dk:recent", []);
@@ -29,9 +29,14 @@ function paintRow(c){
   if (dead && !tag) n.append(el("span", "off", "Offline")); else if (!dead && tag) tag.remove();
 }
 function setName(c){
-  const tk = searchToks[0], i = tk ? c.nl.indexOf(tk) : -1;
-  if (i < 0){ c.nm.textContent = c.name; return; }
-  c.nm.replaceChildren(c.name.slice(0, i), el("mark", null, c.name.slice(i, i + tk.length)), c.name.slice(i + tk.length));
+  // highlight every typed word, not only the first
+  const hits = searchToks.map(t => [c.nl.indexOf(t), t.length]).filter(h => h[0] >= 0).sort((a, b) => a[0] - b[0]);
+  const parts = []; let at = 0;
+  for (const [i, n] of hits){
+    if (i < at) continue;
+    parts.push(c.name.slice(at, i), el("mark", null, c.name.slice(i, i + n))); at = i + n;
+  }
+  parts.push(c.name.slice(at)); c.nm.replaceChildren(...parts);
 }
 function buildRow(c){
   const li = el("li", "ch"); li.setAttribute("role", "option"); li.tabIndex = 0;
@@ -91,6 +96,10 @@ function rankSearch(){
     const i = c.nl.indexOf(t0), s = i === 0 ? 0 : (i > 0 && c.nl[i - 1] === " ") ? 1 : i > 0 ? 2 : 3;
     out.push([s, c.country.code === F.co ? 0 : 1, c]);
   }
+  if (!out.length){               // forgive missing or extra spaces: "aajtak" finds "Aaj Tak"
+    const q = searchToks.join("");
+    for (const c of channels) if ((c.sq ??= c.nl.replace(/[^\p{L}\p{N}]/gu, "")).includes(q)) out.push([0, c.country.code === F.co ? 0 : 1, c]);
+  }
   out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2].name.localeCompare(b[2].name));
   return out.map(x => x[2]);
 }
@@ -112,6 +121,24 @@ function applyFilters(){
     return;
   }
   renderMore();
+}
+// Quick picks under an empty, focused search box: recent searches first, then popular words
+function drawSuggest(){
+  const q = $("#q"), show = document.activeElement === q && !q.value.trim();
+  sugg.hidden = !show;
+  if (!show) return;
+  const past = store.get("dk:q", []);
+  const words = [...new Set([...past, "News", "Sports", "Movies", "Music", "Kids"])].slice(0, 8);
+  sugg.replaceChildren(...words.map(w => {
+    const b = el("button", past.includes(w) ? "sg past" : "sg", w); b.type = "button";
+    b.onpointerdown = e => e.preventDefault();          // keep the keyboard open
+    b.onclick = () => { q.value = w; q.dispatchEvent(new Event("input")); };
+    return b;
+  }));
+}
+function rememberSearch(){
+  const v = $("#q").value.trim();
+  if (v.length > 1) store.set("dk:q", [v, ...store.get("dk:q", []).filter(x => x.toLowerCase() !== v.toLowerCase())].slice(0, 5));
 }
 function drawFilters(searching){
   $("#frow").hidden = tab !== "all" || searching;
@@ -210,6 +237,10 @@ async function refreshList(){
 /* ---------- Event wiring ---------- */
 function bindUI(){
   sinfo = el("div", "sinfo"); sinfo.hidden = true; $(".head").append(sinfo);
+  sugg = el("div", "sugg"); sugg.hidden = true; $(".head").append(sugg);
+  for (const ev of ["focus", "input"]) $("#q").addEventListener(ev, drawSuggest);
+  $("#q").addEventListener("blur", () => setTimeout(drawSuggest, 150));
+  list.addEventListener("click", rememberSearch, true);
 
   // every search box: clear button, "has text" state, Enter closes the keyboard
   for (const w of $$(".search")){
