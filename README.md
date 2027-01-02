@@ -18,6 +18,10 @@ Search thousands of public channels, rewind live TV, and see what's on now. Made
 
 ---
 
+| 📺 Watch | 🔎 Find | 📱 Install | 🔒 Private |
+|:---:|:---:|:---:|:---:|
+| Live TV with rewind | Search every country at once | Add to Home screen | No accounts or ads |
+
 ## 📸 Screenshots
 
 <p align="center">
@@ -29,9 +33,11 @@ Search thousands of public channels, rewind live TV, and see what's on now. Made
   <img src="assets/img/screenshots/desktop-home.png" width="92%" alt="Zenix Telemetry on a computer">
 </p>
 
-<sub>Taken with made-up sample channels.</sub>
+<p align="center"><sub>Phone: home, search and favorites · Computer: home. Taken with made-up sample channels.</sub></p>
 
 ## ✨ Features
+
+> **New in search:** quick picks and recent searches, every matched word highlighted, and spacing mistakes forgiven (`aajtak` finds *Aaj Tak*).
 
 | | |
 |---|---|
@@ -337,5 +343,15 @@ The source code is released under the [MIT License](LICENSE). The **Zenix Teleme
 **Pallab Ghosh**
 
 [GitHub](https://github.com/zenix-pallab) · [Instagram](https://www.instagram.com/zenix_pallab) · [X](https://x.com/zenix_pallab) · [Portfolio](https://zenix-pallab.netlify.app/) · [Linktree](https://linktr.ee/zenix_pallab) · [Facebook](https://www.facebook.com/share/18Mc2tV4Ag/) · [Email](mailto:zenix.pallab@gmail.com)
+
+</div>
+
+---
+
+<div align="center">
+
+Made with 💚 in India by <a href="https://github.com/zenix-pallab">Pallab Ghosh</a>
+
+<a href="#zenix-telemetry">Back to top ↑</a>
 
 </div>
