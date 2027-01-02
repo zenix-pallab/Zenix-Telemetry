@@ -1,35 +1,91 @@
 name: Bump App Version
+run-name: Bump App Version (${{ github.event_name == 'workflow_dispatch' && 'Manual' || 'Auto' }})
 
 on:
+  # 1. Manual trigger from Actions tab
   workflow_dispatch:
     inputs:
       version:
-        description: 'Enter new version number'
+        description: 'Enter new version number (e.g. 2.6.0)'
         required: true
         type: string
+
+  # 2. Automatic trigger on push to main branch
+  push:
+    branches:
+      - main
 
 permissions:
   contents: write
 
+# One bump at a time, so two quick pushes cannot collide
+concurrency:
+  group: bump-version
+  cancel-in-progress: false
+
 jobs:
-  bump:
+  bump-version:
     runs-on: ubuntu-latest
+    # Skip if this commit was made by the bot itself
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[bot bump]')
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Run bump-version script
-        run: node scripts/bump-version.mjs "${{ github.event.inputs.version }}"
-
-      - name: Commit and push changes
+      - name: Determine Version and Run Script
+        # Text typed by people goes in through env, so the shell never runs it as code
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
+          if [ "$EVENT_NAME" == "workflow_dispatch" ]; then
+            # Manual mode
+            NEW_VERSION="$INPUT_VERSION"
+            MODE="Manual"
+            echo "Manual bump requested to: $NEW_VERSION"
+          else
+            # Auto mode
+            MODE="Auto"
+            CURRENT_VERSION=$(grep -oP 'VERSION\s*=\s*["\x27]\K[0-9]+\.[0-9]+\.[0-9]+' assets/js/config.js)
+            echo "Current version: $CURRENT_VERSION"
+
+            IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT_VERSION"
+            SUBJECT=$(printf '%s\n' "$COMMIT_MSG" | head -n 1)
+            printf 'Commit subject: %s\n' "$SUBJECT"
+
+            if printf '%s\n' "$SUBJECT" | grep -qE "^(feat|fix|chore|refactor)(\(.*\))?!:" || printf '%s\n' "$COMMIT_MSG" | grep -qE "^BREAKING[ -]CHANGE:"; then
+              MAJOR=$((MAJOR + 1))
+              MINOR=0
+              PATCH=0
+              NEW_VERSION="$MAJOR.$MINOR.$PATCH"
+            elif printf '%s\n' "$SUBJECT" | grep -qE "^feat(\(.*\))?:"; then
+              MINOR=$((MINOR + 1))
+              PATCH=0
+              NEW_VERSION="$MAJOR.$MINOR.$PATCH"
+            elif printf '%s\n' "$SUBJECT" | grep -qE "^fix(\(.*\))?:"; then
+              PATCH=$((PATCH + 1))
+              NEW_VERSION="$MAJOR.$MINOR.$PATCH"
+            else
+              echo "No trigger keyword found. Skipping auto bump."
+              exit 0
+            fi
+            echo "Auto bumping to: $NEW_VERSION"
+          fi
+
+          # Run bump script
+          node scripts/bump-version.mjs "$NEW_VERSION"
+
+          # Commit and push changes
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "chore: Bump version to ${{ github.event.inputs.version }}" || exit 0
+          git commit -m "chore: bump version to $NEW_VERSION ($MODE) [bot bump]" || exit 0
           git push
