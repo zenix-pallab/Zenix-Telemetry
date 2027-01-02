@@ -217,3 +217,13 @@ dialog h2{margin:0;font-size:1.1rem}
 .upd-go{background:var(--accent);color:#000;padding:0 18px}
 .upd-x{width:40px;background:transparent;color:#555;font-size:1.3rem}
 @media(min-width:900px){.upd{bottom:28px}}
+
+/* ---------- Search quick picks ---------- */
+.sugg{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 12px;animation:fadeUp .3s var(--ease)}
+.sugg[hidden]{display:none}
+.sg{border:1px solid #333;background:#1f1f1f;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.84rem}
+.sg.past::before{content:"↺ ";color:var(--accent)}
+.sg:active{transform:scale(.95)}
+/* ---------- Leaving for the offline page ---------- */
+body{transition:opacity .36s ease,transform .36s ease,filter .36s ease}
+body.leaving{opacity:0;transform:scale(.96);filter:blur(6px)}
