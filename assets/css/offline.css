@@ -37,3 +37,15 @@ body{animation:pageFade .5s ease both}
 @keyframes pageFade{from{opacity:0}to{opacity:1}}
 @keyframes drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+
+/* Radar rings while waiting, green tick and fade when the internet returns */
+.of .of-ic{position:relative}
+.of-ic::before,.of-ic::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1ed760;opacity:0;animation:ring 2.4s ease-out .9s infinite}
+.of-ic::after{animation-delay:2.1s}
+.back .of-ic{background:#1ed760;color:#000}
+.tick{stroke-dasharray:24;animation:draw .5s ease .1s both}
+body{transition:opacity .45s ease,transform .45s ease}
+body.bye{opacity:0;transform:scale(1.06)}
+@keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){body,.of>*,.of .of-ic,.of-ic::before,.of-ic::after,.tick{animation:none;transition:none}}
