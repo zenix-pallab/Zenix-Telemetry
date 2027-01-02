@@ -48,12 +48,16 @@ function applyLaunchParams(){
 function bindNetwork(){
   // Show the offline page as soon as the connection drops (it returns here when the internet is back)
   let wait = 0;
+  addEventListener("pageshow", () => document.body.classList.remove("leaving"));
   const goOffline = () => {
     clearTimeout(wait);
     wait = setTimeout(async () => {          // short pause, so switching Wi-Fi to mobile data does nothing
       if (navigator.onLine) return;
       const saved = await window.caches?.match("offline.html", {ignoreSearch: true});
-      if (saved && navigator.serviceWorker?.controller) location.replace("offline.html");
+      if (saved && navigator.serviceWorker?.controller){
+        document.body.classList.add("leaving");            // fade the app out first
+        setTimeout(() => location.replace("offline.html"), 380);
+      }
       else toast("You're offline. Channels need an internet connection to play.", 4500);
     }, 1500);
   };
